@@ -1,0 +1,100 @@
+# Visual system
+
+Starting values. If the project has a good system, keep its values and fix how they are used.
+
+## 1. Tokens
+
+Declare once at `:root` (or the theme), use everywhere:
+```css
+:root {
+  --bg: #141415; --surface: #19191b; --raised: #232325;
+  --text: #ededed; --text-2: #a1a1a6; --text-3: #85858b;
+  --line: color-mix(in srgb, var(--text) 8%, transparent);
+  --accent: #e8833a; --on-accent: #141415;
+  --font-ui: "Geist", system-ui, sans-serif; --font-mono: "Geist Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+```
+
+## 2. Colour
+
+**One neutral ramp, tinted toward the world** (low saturation, a surface never reads as a colour):
+
+| Role | Dark graphite | Dark warm | Dark ink | Light graphite | Light warm | Light ink |
+|---|---|---|---|---|---|---|
+| Deepest (sidebar) | #0f0f10 | #12110f | #07080d | - | - | - |
+| Page | #141415 | #161513 | #0b0d14 | #fafafa | #f7f4ee | #f5f7fa |
+| Card | #19191b | #1c1a18 | #11141c | #ffffff | #fdfbf7 | #ffffff |
+| Raised / input | #232325 | #262421 | #1a1e28 | #f4f4f5 | #efe9df | #eceff4 |
+| Text primary | #ededed | #efe9de | #eef0f5 | #171717 | #1f1b16 | #111827 |
+| Text secondary | #a1a1a6 | #aaa398 | #a3a9b8 | #525252 | #5e554a | #4b5565 |
+| Text muted | #85858b | #8a847a | #7a8296 | #737373 | #7b7266 | #6b7487 |
+
+Hairline borders: primary text at 6-10% opacity.
+
+- Apps and dashboards keep surfaces neutral; content carries colour. Landing pages may tint further toward the world.
+- **Three text roles** only. Muted is for meta and captions.
+- **One accent**, a few percent of the screen: primary action, selection, the one figure that matters. Text on it reaches 4.5:1.
+- Accent from the real brand, else the world: amber, coral, ember (warm); cobalt, teal, sky (cool); moss, sage (natural). Avoid the purple-blue family unless the brand is purple.
+- Semantic colours carry meaning only, toned down: positive #4cc38a dark / #16a34a light; negative #e5484d dark / #dc2626 light. Never colour alone; pair with text or an icon.
+- Banned on surfaces: hue-to-hue gradients, gradient text, coloured glows and shadows, radial colour blobs, neon borders. A gradient may only be a small tone shift inside one neutral.
+- On coloured surfaces, tint secondary text from that hue, never plain grey.
+- Dark mode: `color-scheme: dark`, matching `<meta name="theme-color">`, explicit colours on native `<select>`.
+
+## 3. Depth
+
+- Dark: surface steps plus hairlines; an active element can carry `inset 0 1px 0 rgba(255,255,255,0.12)`.
+- Light: `0 1px 2px rgba(0,0,0,.05)` small, `0 8px 24px rgba(0,0,0,.06)` floating. Shadows always have offset and blur; zero-offset coloured halos are decoration.
+- No hard offset shadows (`4px 4px 0`) unless the world is genuinely neo-brutalist.
+
+## 4. Spacing
+
+Scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128 (any multiple of 4 is fine; 2px for nudges in small controls).
+
+- Inside a control 4-12; related items 2-8; between groups 12-24; sections 32-64; landing sections 80-128.
+- Space inside a group is smaller than space between groups. More space above a heading than below.
+- Same thing, same size: rows share one height, cards in a row share one padding.
+- Things line up: icons in one column, labels on one line, numbers right-aligned.
+- Remove one-offs like `mt-[13px]`.
+
+## 5. Type
+
+| Character | Interface family | Optional partner |
+|---|---|---|
+| Precise, technical | Geist, Inter, IBM Plex Sans | Geist Mono, JetBrains Mono for figures |
+| Warm, human | Instrument Sans, DM Sans, Figtree | Instrument Serif, Newsreader for big headlines |
+| Editorial | Inter, Instrument Sans | Newsreader, Fraunces headlines |
+| Playful, bold | Space Grotesk, Bricolage Grotesque | a mono for small labels |
+
+| Use | Size / line height | Weight |
+|---|---|---|
+| Meta, counts | 12 / 16 | 400 |
+| Captions | 13-14 / 20 | 400 |
+| Body (app) | 14-15 / 20-22 | 400-500 |
+| Body (content, marketing) | 16-18 / 1.5-1.6 | 400 |
+| Hero subhead | 18-20 / 28-30, max 36rem | 400 |
+| Card figures | 28-32 / 1, tabular | 500 |
+| Page title | 28-36 / 1.15 | 400-500 |
+| Hero headline | 56-72 desktop, 36-44 mobile / 1.02-1.08 | 400-500 |
+
+- Two families at most. Product UIs are often best with one, on a fixed rem scale (ratio 1.125-1.2), not fluid type.
+- Hierarchy from size and colour, not heavy weights; no 700-900 headings.
+- Sentence case. No tracked uppercase labels, no eyebrows above headings, no italic for emphasis, no single italic word in a roman heading.
+- Tracking 0 under 16px; display from 40px may go to -0.02em, from 56px -0.03em; never below -0.04em.
+- `font-variant-numeric: tabular-nums` and one number format per screen.
+- `text-wrap: balance` on headings, `pretty` on paragraphs. Measure 65-75ch.
+- Typography marks: `…`, curly quotes, non-breaking space in `10 MB` and `⌘ K`.
+- Self-host or preload fonts with `font-display: swap`. Never a system display face (Impact, Arial Black) as a brand voice.
+- Mono only for code, data and measurement, never as a "technical" costume.
+
+## 6. Radius
+
+Keycap/tag 4-6; button/input/row 8-10; card 12-16; panel 14-20. Nested: inner = outer - padding, never below 4. Not everything is a pill. Buttons share one radius.
+
+## 7. Icons
+
+One set (project's, else lucide), one size (16 or 18), one stroke (1.5), coloured like their text role, fixed 8-10px gap to labels, same icon box width in every row. No emoji or Unicode glyphs as icons. Drop icons that add nothing.
+
+## 8. Browser surfaces
+
+Theme what nobody draws: `::selection`, `caret-color`, scrollbars, focus ring, `text-underline-offset`, `accent-color` on native checkboxes. The cheapest sign a page was built, not assembled.

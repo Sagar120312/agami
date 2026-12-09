@@ -1,0 +1,96 @@
+# Review, critique and audit
+
+Check the rendered result (1440 and 390 wide, keyboard only, reduced motion, 200% zoom), not just the source.
+
+## 1. Audit output format
+
+Group by file, one terse finding per line, VS Code clickable, worst first:
+
+```text
+## src/components/Button.tsx
+src/components/Button.tsx:42 - P0 icon button missing aria-label
+src/components/Button.tsx:67 - P2 transition: all -> list properties
+
+## src/app/page.tsx
+src/app/page.tsx:18 - P1 hero CTA below the fold at 1280x800
+✓ src/components/Card.tsx pass
+```
+Explain only when the fix is not obvious. No preamble.
+
+## 2. Critique format
+
+1. One-line verdict.
+2. What works (keep it).
+3. Heuristic scores (`ux-flows.md` §3) with evidence.
+4. Cognitive load checklist result.
+5. Findings ranked P0-P3, each with a concrete fix and exact values.
+6. The template tells present (§4).
+Change nothing until the user asks.
+
+## 3. Checklist
+
+**Direction**
+- [ ] Direction written; mode chosen; every layer follows it
+- [ ] Mirror test passes (a competitor's name would not fit)
+
+**Visual**
+- [ ] Tokens at :root; no stray colours or fonts
+- [ ] One tinted neutral ramp, three text roles, one accent with 4.5:1
+- [ ] 4px spacing grid; equal things equal size; icons, labels, numbers aligned
+- [ ] Two families max, weights 400-600, sentence case, tabular figures, no negative tracking on small text
+- [ ] Nested radii add up; buttons share one radius
+- [ ] One icon set, one size and stroke, no emoji
+- [ ] Browser surfaces themed (selection, caret, scrollbar, focus)
+
+**Layout and content**
+- [ ] Hero headline, sentence and action visible at 1280x800
+- [ ] No dead empty band on the first screen; no horizontal scroll at 390
+- [ ] Real or plausible content; no invented claims; slots labelled
+- [ ] Copy: specific, no hype, no exclamation marks, buttons are verbs
+
+**Interaction**
+- [ ] Eight states on every control; loading, empty, error, long-content states
+- [ ] Semantic elements; keyboard path works end to end; focus visible
+- [ ] Forms: labels, types, autocomplete, inline errors, paste allowed
+- [ ] Destructive actions confirm or undo
+- [ ] URL reflects state
+
+**Performance**
+- [ ] Images sized and lazy below the fold; hero image `fetchpriority="high"`
+- [ ] Fonts preloaded with `font-display: swap`
+- [ ] Heavy components lazy-loaded (dynamic import); long lists virtualised
+- [ ] No layout reads during render; animations on transform/opacity
+
+**Accessibility**
+- [ ] Contrast, alt text, aria-labels, aria-live for async updates
+- [ ] Heading order; skip link; zoom not disabled
+- [ ] Reduced motion path; content visible without JS
+
+## 4. AI-template tells (remove on sight)
+
+- Purple-to-blue or any hue-to-hue gradient on surfaces; gradient text; gradient wordmark or sparkle logo tile
+- Glowing orbs, blobs, nebulas, floating cubes, holographic brains, robots as decoration
+- Coloured glows and shadows, neon borders, glassmorphism or grain as decoration
+- Emoji as icons or in labels; "New ✨", "Beta 🚀", "PRO" badges
+- Tracked-uppercase eyebrow labels; "01 / 02 / 03" numbering with no real sequence
+- Identical icon + heading + text card grids as the page; cards inside cards
+- Hero-metric template (huge number, small label, three stats) with unproven numbers
+- A one-sided coloured bar on a rounded card; hard offset shadows outside a brutalist world
+- Middle-dot meta strings, arrows glued to link text, decorative status dots, pulsing or pinging non-live elements
+- Sparklines and progress rings filling stat cards
+- `transition: all`, bouncy hover scale, everything fading in from different sides
+- Hand-drawn fake browser or OS window frames
+- Mono font as a "technical" costume; system display faces as brand type
+- Copy: "Welcome back! 👋", "Supercharge your workflow", "Seamless", "Unlock", exclamation marks, "Loved by 10,000+ teams" without proof
+- Everything centred and stacked; every section the same composition
+
+## 5. Final tests
+
+- **Mirror:** would it fit a competitor? Push harder.
+- **Removal:** remove each effect. Missed? Keep it. Not missed? Cut it.
+- **Device:** smooth and usable on a mid-range phone?
+- **Context:** right for this audience and brand?
+
+## 6. Report
+
+Direction; a few lines per layer on what changed; rules waived and why; checks not run in this environment; claims needing confirmation; the one piece of real material that would most improve it.

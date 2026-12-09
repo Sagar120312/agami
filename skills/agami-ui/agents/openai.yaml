@@ -1,0 +1,13 @@
+interface:
+  display_name: Agami UI
+  short_description: UI and UX design that looks made, not generated.
+  default_prompts:
+    - "$agami-ui a landing page for <product>"
+    - "$agami-ui a dashboard for <product>"
+    - "$agami-ui critique <path>"
+    - "$agami-ui audit <path> for accessibility and UX"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies: []

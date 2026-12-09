@@ -1,0 +1,100 @@
+# Agami
+
+*Agami (आगामी): "what is coming".*
+
+Two design skills for AI coding agents (Claude, Codex, Cursor, Gemini CLI, OpenCode and others that read skill files):
+
+| Skill | What it does |
+|---|---|
+| **agami-ui** | Designs, redesigns, critiques and audits web and app interfaces: landing pages, dashboards, app screens, forms, components, flows. Makes them look made, not generated, and usable, accessible and production-ready. |
+| **agami-3d** | Builds interactive 3D websites with Three.js, React Three Fiber, Spline or model-viewer: product viewers, 3D heroes, configurators, scroll stories that look premium and run at 60fps on an average phone. |
+
+They work alone or together. For a 3D landing page, agami-3d builds the scene and agami-ui designs the page around it.
+
+## Install
+
+### Any agent (recommended)
+
+```bash
+npx skills add Sagar120312/agami
+```
+Add `-g` to install for every project instead of just the current one. The CLI asks which agents to install into (Claude Code, Codex, Cursor, Gemini CLI, OpenCode and more). Needs Node 18+.
+
+Install just one skill:
+```bash
+npx skills add Sagar120312/agami --skill agami-ui
+npx skills add Sagar120312/agami --skill agami-3d
+```
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add Sagar120312/agami
+/plugin install agami@agami
+```
+
+### Claude app (claude.ai, desktop, mobile)
+
+Download `agami-ui.skill` and/or `agami-3d.skill` from the [`dist/`](dist) folder (or the latest Release) and upload them as skills in Claude's settings. Your plan and organization must allow custom skills.
+
+### Manual
+
+Copy a folder from `skills/` into your agent's skills folder, for example:
+```bash
+git clone https://github.com/Sagar120312/agami.git
+cp -r agami/skills/agami-ui agami/skills/agami-3d ~/.claude/skills/
+```
+For agents without skill support, point them at `AGENTS.md`, which tells them where the instructions live.
+
+## Use
+
+The skills trigger on their own when you ask for design or 3D work. You can also name them:
+
+```text
+Use agami-ui to design a pricing page for my invoicing app
+Use agami-ui to critique src/app/dashboard/page.tsx
+Use agami-ui to audit this project for accessibility and UX
+Use agami-3d to build a landing page with a 3D sneaker hero (I have sneaker.glb)
+Use agami-3d to review src/scene.js for mobile performance
+```
+
+## What is inside
+
+```
+skills/
+  agami-ui/
+    SKILL.md                      workflow + the hard floor
+    references/direction.md       surface modes, five-line direction, mirror test
+    references/visual-system.md   tokens, colour ramps, type, spacing, radius, icons
+    references/layout.md          landing pages, app shells, dashboards, responsive
+    references/interaction-and-states.md  eight states, forms, overlays, empty/loading
+    references/ux-flows.md        cognitive load, heuristics, onboarding, hardening, UX copy
+    references/motion.md          motion thesis, timing, properties, reduced motion
+    references/review.md          audit format, checklist, AI-template tells
+  agami-3d/
+    SKILL.md                      workflow + the hard floor for 3D
+    references/direction.md       what the 3D is for
+    references/threejs-core.md    stack choice, baseline scene, 4 interaction patterns, R3F, Spline, WebGPU
+    references/models-and-look.md GLB pipeline, compression, lighting, materials, shadows
+    references/performance-and-fallbacks.md  budgets, lazy loading, reduced motion, a11y, mobile
+    references/page-craft.md      the HTML page around the canvas
+    references/debugging.md       symptom -> fix table
+    references/review.md          checks, tells, pre-launch
+```
+
+Each skill loads only the reference files a task needs, so it stays light on context.
+
+## Principles
+
+- **One bright moment, quiet chrome.** Rich colour and motion go in one place; everything else is calm.
+- **Direction before pixels.** Product, character, world, moment and signature are written down before any code.
+- **A floor that is never waived:** accessibility, every state, honest content, no AI-template tells.
+- **Verify by looking.** Render it on desktop and phone, with reduced motion, and fix in batches.
+
+## Credits
+
+Agami builds on ideas from [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0), [hallmark](https://github.com/Nutlope/hallmark) (MIT), [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT) and the free guide *Build 3D Websites That Actually Feel Alive* by Designed by Russ. All text is rewritten; see each skill's `CREDITS.md` for exactly what came from where.
+
+## Licence
+
+MIT for original Agami content. Adapted parts keep their source licences, as listed in `CREDITS.md`.

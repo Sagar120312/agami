@@ -1,0 +1,65 @@
+---
+name: agami-3d
+description: Use when building, polishing or reviewing an interactive 3D website, hero scene, product viewer, configurator or scroll story (Three.js, React Three Fiber, Spline, model-viewer), and the page around it.
+license: MIT (adapted parts keep their own licenses, see CREDITS.md)
+---
+
+# Agami 3D
+
+Build 3D web pages that feel alive, look designed rather than generated, and run smoothly on an average phone. The 3D is one strong moment. The page around it is quiet, fast, accessible and honest.
+
+This file is the workflow and the hard floor. Load reference files only when the task needs them:
+
+| Need | Read |
+|---|---|
+| Setting a direction before building | `references/direction.md` |
+| Writing Three.js / R3F / Spline / model-viewer code | `references/threejs-core.md` |
+| Models, lighting, materials | `references/models-and-look.md` |
+| Speed, mobile, fallbacks, WebGPU | `references/performance-and-fallbacks.md` |
+| The HTML/CSS page around the canvas | `references/page-craft.md` (use the `agami-ui` skill too when it is installed) |
+| Something looks wrong | `references/debugging.md` |
+| Final review or an audit of existing code | `references/review.md` |
+
+## Workflow
+
+1. **Read the project first.** Check `package.json`, framework, existing tokens, fonts, colours, any `DESIGN.md`. A real brand and an existing system win over your taste.
+2. **Ask once, briefly** (skip when the prompt already answers, or nobody is there to ask):
+   - What is the one object or idea the 3D shows, and do real assets exist (GLB, photos, brand colours)?
+   - What should the visitor do (buy, book, explore, sign up)?
+   - Which stack is the site on?
+   - The tone, as concrete words ("calm, exact, warm"), not "clean and modern".
+   If skipped, infer, and state the inferences in one line.
+3. **Pick the surface mode** (see `direction.md`): Persuade (landing, product), Experience (portfolio, showcase), Operate (app, configurator tool), Read (docs, story). The mode sets how loud the 3D may be.
+4. **Write the direction** in five lines (product, character, world, moment, signature) before any code. For big or risky effects, offer 2 to 3 directions with their cost and let the user pick.
+5. **Choose the stack** (`threejs-core.md` §1).
+6. **Build in this order:** page skeleton in HTML with real text, then the baseline scene, then at most two interaction patterns, then lighting and material polish, then motion, then fallbacks.
+7. **Verify by looking.** Render it (screenshot at desktop and phone width, normal and reduced motion) and batch fixes: one look, one fix batch, one confirming look.
+8. **Review** with `review.md` and report: direction, what was built, any waived rule with its reason, and the material the user should supply to make it better (real model, photos, numbers).
+
+## The Floor (never waived)
+
+1. **One hero moment.** One main 3D object or scene per page. Never several competing effects.
+2. **Real text stays HTML.** Headings, copy and buttons are never painted inside the canvas.
+3. **Never trap scrolling.** No full-screen OrbitControls on a scrolling page; no scroll hijacking or locking.
+4. **Pixel ratio capped at 2** (1.5 on small screens). Motion is multiplied by delta time.
+5. **Reduced motion respected:** no auto-rotate, parallax or scroll tweens (or about 20% strength) under `prefers-reduced-motion`. Every non-essential loop stops off-screen.
+6. **Fallbacks exist:** a poster image shows first and stays when WebGL is missing; content is readable with scripts off. The canvas has `role="img"` and an `aria-label`.
+7. **Budgets met:** hero model under about 3 MB compressed, under 300k triangles, under 100 draw calls, textures 1 to 2K, at most one shadow-casting light.
+8. **Hover has a tap equivalent;** every interactive control has a visible `:focus-visible` state.
+9. **Animate only cheap properties in the DOM:** transform and opacity (filters and clip-path only when smooth). Never `transition: all`; never animate width, height, top, left.
+10. **No invented facts:** no made-up metrics, testimonials, logos or reviews. Missing material becomes a labelled slot for the user to fill.
+11. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs or orbs as filler, emoji as icons, tracked-uppercase eyebrow labels, cards inside cards, pulsing dots that are not live. (Full list in `review.md`.)
+12. **Licences checked** for every downloaded model, HDRI and font.
+
+## Defaults when nothing else decides
+
+- Stack: Vite + Three.js. React project: R3F + drei. Just a spinnable product: `<model-viewer>`.
+- Camera FOV 35 (25 to 40 for products), slightly above eye level.
+- Tone mapping ACESFilmic (AgX or Neutral when brand colours must stay exact).
+- Lighting: studio environment map + one directional key light + a soft contact or blob shadow.
+- Easing for UI: `cubic-bezier(0.22, 1, 0.36, 1)`; 3D easing: `THREE.MathUtils.damp`.
+- Durations: 120 to 180ms feedback, 300 to 500ms entrances, exits faster than entrances.
+
+## Working with other AI tools
+
+The skill is plain Markdown and works in any agent that reads skill or instruction files. `agents/openai.yaml` registers it for Codex-style harnesses. If a harness cannot run scripts or take screenshots, do the checks by reading the code against `review.md` and say which checks could not be run.

@@ -1,0 +1,9 @@
+{
+  "name": "agami",
+  "version": "1.0.0",
+  "description": "Design skills for AI coding agents: agami-ui for UI/UX and agami-3d for interactive 3D websites.",
+  "author": { "name": "Sagar", "url": "https://github.com/Sagar120312" },
+  "repository": "https://github.com/Sagar120312/agami",
+  "license": "MIT",
+  "keywords": ["design", "ui", "ux", "3d", "threejs", "react-three-fiber", "accessibility", "anti-ai-slop", "skills"]
+}

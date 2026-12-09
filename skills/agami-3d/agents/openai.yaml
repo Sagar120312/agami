@@ -1,0 +1,12 @@
+interface:
+  display_name: Agami 3D
+  short_description: Interactive 3D websites that look designed and run smoothly on phones.
+  default_prompts:
+    - "$agami-3d a product landing page with a 3D hero for <product>"
+    - "$agami-3d a scroll story that explains how <product> works"
+    - "$agami-3d review <path> for performance and accessibility"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies: []
