@@ -14,7 +14,7 @@
       "strict": false,
       "skills": ["./agami-ui", "./agami-3d"],
       "description": "Two design skills: agami-ui (UI and UX design, critique and audit) and agami-3d (Three.js, React Three Fiber, Spline 3D websites).",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": { "name": "Sagar", "url": "https://github.com/Sagar120312" },
       "repository": "https://github.com/Sagar120312/agami",
       "license": "MIT",

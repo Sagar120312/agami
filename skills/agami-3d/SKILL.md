@@ -1,6 +1,6 @@
 ---
 name: agami-3d
-description: Use when building, polishing or reviewing an interactive 3D website, hero scene, product viewer, configurator or scroll story (Three.js, React Three Fiber, Spline, model-viewer), and the page around it.
+description: Use when building, polishing or reviewing an interactive 3D website, hero scene, product viewer, configurator or scroll story (Three.js, React Three Fiber, Spline, model-viewer), and the fast, SEO-friendly page around it.
 license: MIT (adapted parts keep their own licenses, see CREDITS.md)
 ---
 
@@ -17,6 +17,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 | Models, lighting, materials | `references/models-and-look.md` |
 | Speed, mobile, fallbacks, WebGPU | `references/performance-and-fallbacks.md` |
 | The HTML/CSS page around the canvas | `references/page-craft.md` (use the `agami-ui` skill too when it is installed) |
+| Search visibility, Core Web Vitals, structured data for 3D pages | `references/seo.md` |
 | Something looks wrong | `references/debugging.md` |
 | Final review or an audit of existing code | `references/review.md` |
 
@@ -32,9 +33,10 @@ This file is the workflow and the hard floor. Load reference files only when the
 3. **Pick the surface mode** (see `direction.md`): Persuade (landing, product), Experience (portfolio, showcase), Operate (app, configurator tool), Read (docs, story). The mode sets how loud the 3D may be.
 4. **Write the direction** in five lines (product, character, world, moment, signature) before any code. For big or risky effects, offer 2 to 3 directions with their cost and let the user pick.
 5. **Choose the stack** (`threejs-core.md` §1).
-6. **Build in this order:** page skeleton in HTML with real text, then the baseline scene, then at most two interaction patterns, then lighting and material polish, then motion, then fallbacks.
+6. **Build in this order:** server-rendered (SSG/SSR) page skeleton in HTML with real text, headings, links and metadata, then the baseline scene, then at most two interaction patterns, then lighting and material polish, then motion, then fallbacks.
 7. **Verify by looking.** Render it (screenshot at desktop and phone width, normal and reduced motion) and batch fixes: one look, one fix batch, one confirming look.
-8. **Review** with `review.md` and report: direction, what was built, any waived rule with its reason, and the material the user should supply to make it better (real model, photos, numbers).
+8. **SEO pass** with `seo.md`: poster as LCP, 3D lazy and client-only, distinct scenes on their own URLs, structured data, OG still.
+9. **Review** with `review.md` and report: direction, what was built, any waived rule with its reason, and the material the user should supply to make it better (real model, photos, numbers).
 
 ## The Floor (never waived)
 
@@ -49,7 +51,8 @@ This file is the workflow and the hard floor. Load reference files only when the
 9. **Animate only cheap properties in the DOM:** transform and opacity (filters and clip-path only when smooth). Never `transition: all`; never animate width, height, top, left.
 10. **No invented facts:** no made-up metrics, testimonials, logos or reviews. Missing material becomes a labelled slot for the user to fill.
 11. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs or orbs as filler, emoji as icons, tracked-uppercase eyebrow labels, cards inside cards, pulsing dots that are not live. (Full list in `review.md`.)
-12. **Licences checked** for every downloaded model, HDRI and font.
+12. **Findable:** search engines cannot read a canvas. All text, prices and links are HTML; the page is server-rendered or static; a poster image is the LCP element; the canvas box is reserved (no layout shift); the 3D loads after the page is interactive; Core Web Vitals stay good (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1).
+13. **Licences checked** for every downloaded model, HDRI and font.
 
 ## Defaults when nothing else decides
 

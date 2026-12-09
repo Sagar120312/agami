@@ -55,8 +55,15 @@ Change nothing until the user asks.
 - [ ] Destructive actions confirm or undo
 - [ ] URL reflects state
 
-**Performance**
-- [ ] Images sized and lazy below the fold; hero image `fetchpriority="high"`
+**SEO**
+- [ ] SSR/SSG HTML holds the content; unique title, meta description, canonical, OG image
+- [ ] One h1, ordered headings, landmarks, real links with descriptive text
+- [ ] JSON-LD for the page type, valid and matching visible content
+- [ ] robots.txt, sitemap.xml, real 404, favicon set and manifest
+- [ ] Staging noindex; app screens behind login noindex
+
+**Performance (Core Web Vitals on mobile: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1)**
+- [ ] Images sized, AVIF/WebP with srcset, lazy below the fold; hero image `fetchpriority="high"`
 - [ ] Fonts preloaded with `font-display: swap`
 - [ ] Heavy components lazy-loaded (dynamic import); long lists virtualised
 - [ ] No layout reads during render; animations on transform/opacity

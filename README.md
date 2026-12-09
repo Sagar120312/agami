@@ -6,8 +6,8 @@ Two design skills for AI coding agents (Claude, Codex, Cursor, Gemini CLI, OpenC
 
 | Skill | What it does |
 |---|---|
-| **agami-ui** | Designs, redesigns, critiques and audits web and app interfaces: landing pages, dashboards, app screens, forms, components, flows. Makes them look made, not generated, and usable, accessible and production-ready. |
-| **agami-3d** | Builds interactive 3D websites with Three.js, React Three Fiber, Spline or model-viewer: product viewers, 3D heroes, configurators, scroll stories that look premium and run at 60fps on an average phone. |
+| **agami-ui** | Designs, redesigns, critiques and audits web and app interfaces: landing pages, dashboards, app screens, forms, components, flows. Makes them look made, not generated, and usable, accessible, SEO-friendly and production-ready. |
+| **agami-3d** | Builds interactive 3D websites with Three.js, React Three Fiber, Spline or model-viewer: product viewers, 3D heroes, configurators, scroll stories that look premium, run at 60fps on an average phone and still rank in search. |
 
 They work alone or together. For a 3D landing page, agami-3d builds the scene and agami-ui designs the page around it.
 
@@ -70,6 +70,7 @@ skills/
     references/interaction-and-states.md  eight states, forms, overlays, empty/loading
     references/ux-flows.md        cognitive load, heuristics, onboarding, hardening, UX copy
     references/motion.md          motion thesis, timing, properties, reduced motion
+    references/seo.md             rendering, head tags, structured data, Core Web Vitals, AI search
     references/review.md          audit format, checklist, AI-template tells
   agami-3d/
     SKILL.md                      workflow + the hard floor for 3D
@@ -78,6 +79,7 @@ skills/
     references/models-and-look.md GLB pipeline, compression, lighting, materials, shadows
     references/performance-and-fallbacks.md  budgets, lazy loading, reduced motion, a11y, mobile
     references/page-craft.md      the HTML page around the canvas
+    references/seo.md             SEO for canvas pages: HTML-first, poster as LCP, per-scene URLs
     references/debugging.md       symptom -> fix table
     references/review.md          checks, tells, pre-launch
 ```
@@ -89,6 +91,7 @@ Each skill loads only the reference files a task needs, so it stays light on con
 - **One bright moment, quiet chrome.** Rich colour and motion go in one place; everything else is calm.
 - **Direction before pixels.** Product, character, world, moment and signature are written down before any code.
 - **A floor that is never waived:** accessibility, every state, honest content, no AI-template tells.
+- **Built to be found.** Server-rendered HTML, clean metadata, structured data and good Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1) on every public page, following Google's current Search and AI-features guidance, with no keyword stuffing or tricks.
 - **Verify by looking.** Render it on desktop and phone, with reduced motion, and fix in batches.
 
 ## Credits

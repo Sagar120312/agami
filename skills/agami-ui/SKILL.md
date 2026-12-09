@@ -1,6 +1,6 @@
 ---
 name: agami-ui
-description: Use to design, build, redesign, critique or audit a web or app interface (landing pages, dashboards, app screens, forms, components, flows) so it looks designed rather than AI-generated and is usable, accessible and production-ready.
+description: Use to design, build, redesign, critique or audit a web or app interface (landing pages, dashboards, app screens, forms, components, flows) so it looks designed rather than AI-generated and is usable, accessible, SEO-friendly and production-ready.
 license: MIT (adapted parts keep their own licenses, see CREDITS.md)
 ---
 
@@ -18,6 +18,7 @@ This file is the workflow and the hard floor. Load references only when the task
 | Controls, forms, modals, menus, loading and empty states | `references/interaction-and-states.md` |
 | Flows, onboarding, cognitive load, UX copy, edge cases, i18n | `references/ux-flows.md` |
 | Animation and transitions | `references/motion.md` |
+| Search and AI-search visibility, metadata, structured data, Core Web Vitals | `references/seo.md` (every public page) |
 | Final check, critique, or audit of existing code | `references/review.md` |
 
 ## Workflow
@@ -28,8 +29,9 @@ This file is the workflow and the hard floor. Load references only when the task
 4. **Ask once, in one message** (skip if the prompt answers it, or nobody is there): real material available (screenshots, photos, numbers, quotes, logos), the audience, the one action the screen should drive, the tone as concrete words. On "go ahead", infer and state the guesses in one line.
 5. **Write the direction** (five lines) for new work and redesigns. For bold or risky ideas, offer 2 or 3 directions with trade-offs and let the user choose.
 6. **Build in order:** structure and real copy, then spacing, colour, icons, type, layout, details, states, motion. Finish one layer across the whole screen before the next.
-7. **Verify by looking.** Render at 1440 and 390 wide, keyboard-only, reduced motion. One look, one batch of fixes, one confirming look.
-8. **Review and report** with `review.md`: direction, what changed, waived rules with reasons, checks that could not run, and the one piece of real material that would most improve it.
+7. **Verify by looking.** Render at 1440 and 390 wide, keyboard-only, reduced motion, and run Lighthouse on mobile. One look, one batch of fixes, one confirming look.
+8. **SEO pass** for every public page with `seo.md`: server-rendered HTML, head tags, one h1, structured data, sitemap, Core Web Vitals. Pages behind a login get `noindex` instead.
+9. **Review and report** with `review.md`: direction, what changed, waived rules with reasons, checks that could not run, and the one piece of real material that would most improve it.
 
 ## The Floor (never waived)
 
@@ -41,7 +43,8 @@ This file is the workflow and the hard floor. Load references only when the task
 6. **Honest content:** never invent metrics, testimonials, logos, reviews or features. Missing material becomes a labelled slot.
 7. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs, emoji as icons, tracked-uppercase eyebrows above headings, cards inside cards, identical icon-card grids as the whole page, pulsing dots that are not live, hype copy. Full list in `review.md`.
 8. **Hero discipline (Persuade pages):** headline, one supporting sentence and the primary action visible at 1280x800 without scrolling; one primary action, at most one secondary.
-9. **Refinement preserves:** when refining, keep features, content, section order and brand; change only what was asked. Ask before replacing factual copy.
+9. **Findable:** public pages ship server-rendered or static HTML with the main content, a unique title and meta description, a canonical URL, one `<h1>` and ordered headings, real `<a href>` links, alt text, and Core Web Vitals in the good range (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1). No keyword stuffing, hidden text or near-duplicate pages.
+10. **Refinement preserves:** when refining, keep features, content, section order and brand; change only what was asked. Ask before replacing factual copy.
 
 ## Defaults when nothing else decides
 
@@ -50,6 +53,8 @@ This file is the workflow and the hard floor. Load references only when the task
 - Icons from the project's set, else lucide, 16 to 18px, 1.5 stroke.
 - Easing `cubic-bezier(0.22, 1, 0.36, 1)`; 120 to 180ms feedback, 300 to 500ms entrances.
 - Light or dark chosen from where and how the product is used, not from the category.
+- Rendering: static generation or SSR for public pages; client-only rendering just for logged-in app screens.
+- Work in the project's stack: Tailwind tokens in its theme config (`@theme` in v4), CSS variables otherwise; the project's component library before new components.
 
 ## Related skill
 
