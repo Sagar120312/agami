@@ -93,3 +93,28 @@ Bloom, depth of field and grain each reprocess every pixel. Add one, test on a p
 ## 6. Framing
 
 Product FOV 25 to 40, camera slightly above eye level, leave calm empty space where the headline sits. On portrait screens pull the camera back or move the object above the text.
+
+## 7. No model? Build it in code with craft
+
+When no GLB exists, a procedural model must still look intentional, not like stacked boxes.
+
+- **Silhouette first:** draw the side profile as a `Shape` with curves (`quadraticCurveTo`, `bezierCurveTo`) and wheel-arch arcs; extrude with generous bevels (`bevelSegments` 6-8, `curveSegments` 48+). Do the same for the plan view if the top matters.
+- **Hierarchy of detail:** big forms (body, glass, wheels) → medium (arches, bumpers, lights, rails) → small (panel lines, badges, mirrors, door handles, tyre tread). Three levels make it read as designed.
+- **Wheels:** `LatheGeometry` for tyre profile (rounded shoulders), separate rim with spokes and a recessed hub, brake disc behind the spokes.
+- **Panel lines:** thin dark inset boxes or a normal-mapped canvas texture; one shut line per door reads as "real".
+- **Glass:** dark tinted physical material with clearcoat and an environment reflection; never flat black.
+- **Lights:** emissive strips plus a soft glow sprite or bloom; light-up animation on load.
+- **Materials:** car paint = metalness .3-.6, roughness .25-.4, clearcoat 1, clearcoat roughness .05-.1; trim = rough dark plastic; alloy = metal 1, roughness .3.
+- **Grounding:** contact shadow (soft blob or `ShadowMaterial` plane receiving a 1024 shadow), plus a faint reflection (mirrored copy at 15% opacity with a gradient mask) on studio floors.
+
+## 8. Polish pass (the difference between basic and premium)
+
+Run this before calling a 3D scene done:
+
+1. **Lighting rig:** environment + key light + a rim light from behind-above to separate the silhouette from the background.
+2. **Tone and exposure:** ACESFilmic or AgX, exposure tuned so whites are not clipped and paint keeps its hue.
+3. **Shadow and contact:** the object touches the ground (contact shadow), never floats unless it should.
+4. **One glow:** bloom on emissive parts only (`UnrealBloomPass` threshold ~0.9) on the high tier; none on phones.
+5. **Life:** an entrance (drive-in, assemble, light-up), idle micro-motion during holds (slow turntable, breathing light), and response to input (cursor tilt, tap highlight). See the `agami-motion` skill.
+6. **Atmosphere:** a background that belongs to the world (gradient, contour lines, fog, subtle particles: dust, snow, sparks) at low density.
+7. **Detail check at the closest camera:** zoom to the tightest framing the page uses; anything that looks blocky there gets a bevel, segments or a texture.

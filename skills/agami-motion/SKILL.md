@@ -8,7 +8,7 @@ license: MIT (adapted parts keep their own licenses, see CREDITS.md)
 
 Make animation that explains something and lands one moment people remember. Every animation is a short story with a setup, a turn and a payoff, driven by time (or scroll), checked frame by frame, and kind to people who prefer less motion.
 
-Small UI motion (hover, press, menus, toasts) lives in `agami-ui` `references/motion.md`. 3D scenes, models and performance live in `agami-3d`. This skill is for the authored moments.
+Small UI motion (button press, focus, validation, selection, number tweens, menus) lives in `agami-ui` `references/interaction-and-states.md` §10 and `references/motion.md`; every page needs it as well as the authored moments here. 3D scenes, models and performance live in `agami-3d`. This skill is for the authored moments.
 
 | Need | Read |
 |---|---|
@@ -31,7 +31,7 @@ Small UI motion (hover, press, menus, toasts) lives in `agami-ui` `references/mo
    For anything ambitious, offer 2 or 3 directions with cost and let the user choose.
 3. **Build it as a function of time.** State at time `t` (or scroll progress `p`) is computed from keyframes, never accumulated frame to frame, so it can scrub backwards, jump to any point, render stills and export video (`timeline.md`).
 4. **Choreograph** (`choreography.md`): stage one thing at a time, ease everything, small overshoot only on arrivals that deserve it, the payoff gets a pause and a small pulse.
-5. **Check stills** at every beat and at the payoff, at the real sizes it ships at, then watch it in motion once (`export-and-check.md`). Fix in one batch.
+5. **Check stills, phone first:** every beat and the payoff at 360 and 390 wide with touch emulation, then desktop, then watch it in motion once (`export-and-check.md`). Fix in one batch.
 6. **Reduced motion and fallbacks:** the end state must make sense without the animation.
 7. **Report** the spec, what moves when, and any trade-off made for performance.
 
@@ -45,7 +45,9 @@ Small UI motion (hover, press, menus, toasts) lives in `agami-ui` `references/mo
 6. **One subject, one idea per beat.** Never two competing animations at once.
 7. **Honest data:** a chart or counter animates real numbers. If the curve is illustrative, say so on screen.
 8. **Stops when unseen:** loops pause off-screen and in hidden tabs; anything over 5 seconds that loops has a pause control.
-9. **Checked:** stills at each beat were looked at before handing over.
+9. **Checked:** stills at each beat were looked at, on a phone-sized screen as well as desktop, before handing over.
+10. **Designed for phones:** each beat has a phone composition (subject top, words bottom), shorter travel, fewer movers, and tap replacements for hover.
+11. **Alive, not static:** a 3D or hero scene has an entrance, idle life during holds and a response to input (see `3d-motion.md` §7), all within the performance tier.
 
 ## Defaults
 

@@ -48,8 +48,16 @@ Change nothing until the user asks.
 - [ ] Real or plausible content; no invented claims; slots labelled
 - [ ] Copy: specific, no hype, no exclamation marks, buttons are verbs
 
+**Phone (360 and 390 with touch emulation)**
+- [ ] No horizontal scroll; nothing cut or overlapping
+- [ ] Sticky header never hides an anchored heading; bottom bar never covers content, the form or the footer
+- [ ] One primary action visible at a time
+- [ ] Inputs 16px+, all form controls the same height and style; keyboard never hides the focused field
+- [ ] Targets 44px+; hover-only effects have a tap path
+
 **Interaction**
-- [ ] Eight states on every control; loading, empty, error, long-content states
+- [ ] Eight states on every control, each with felt feedback (press, focus, selection, validation, success); loading, empty, error, long-content states
+- [ ] Form controls normalised with the form kit: same height, radius, border, focus ring
 - [ ] Semantic elements; keyboard path works end to end; focus visible
 - [ ] Forms: labels, types, autocomplete, inline errors, paste allowed
 - [ ] Destructive actions confirm or undo

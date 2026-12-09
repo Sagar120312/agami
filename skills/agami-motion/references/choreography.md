@@ -66,3 +66,11 @@ Exits are faster than entrances. Bigger distance, slightly longer time; never so
 - No looping attention-grabbers (pulses, shimmer, bounce) on things that are not live.
 - Match the voice: a luxury product moves slowly and settles; a playful one can pop.
 - Motion that only decorates, cut. Motion that explains, keep.
+
+## 9. Phones
+
+- Plan the phone version of every beat: where the subject sits (top half), where the words sit (bottom panel), how far things travel (60-70% of desktop distances).
+- Phones scroll fast and in flicks: scroll-linked beats need at least one full screen (100svh) each and `scrub` smoothing so a flick does not skip a beat.
+- Touch has no hover: anything revealed on hover needs a tap or an automatic reveal on scroll.
+- Fewer simultaneous movers and particles; no blur filters on large layers.
+- Check every beat at 360 and 390 wide with touch emulation, not only at desktop size.

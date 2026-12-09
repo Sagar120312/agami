@@ -15,7 +15,8 @@ This file is the workflow and the hard floor. Load references only when the task
 | Setting a direction for new work or a redesign | `references/direction.md` |
 | Colour, type, spacing, radius, icons, tokens | `references/visual-system.md` |
 | Page structure, landing pages, app shells, dashboards, responsive | `references/layout.md` |
-| Controls, forms, modals, menus, loading and empty states | `references/interaction-and-states.md` |
+| Phone layout, sticky bars, touch, keyboards, mobile forms | `references/mobile.md` (every page) |
+| Controls, forms (matched form kit), microinteractions, modals, loading and empty states | `references/interaction-and-states.md` |
 | Flows, onboarding, cognitive load, UX copy, edge cases, i18n | `references/ux-flows.md` |
 | Animation and transitions | `references/motion.md` |
 | Search and AI-search visibility, metadata, structured data, Core Web Vitals | `references/seo.md` (every public page) |
@@ -29,7 +30,7 @@ This file is the workflow and the hard floor. Load references only when the task
 4. **Ask once, in one message** (skip if the prompt answers it, or nobody is there): real material available (screenshots, photos, numbers, quotes, logos), the audience, the one action the screen should drive, the tone as concrete words. On "go ahead", infer and state the guesses in one line.
 5. **Write the direction** (five lines) for new work and redesigns. For bold or risky ideas, offer 2 or 3 directions with trade-offs and let the user choose.
 6. **Build in order:** structure and real copy, then spacing, colour, icons, type, layout, details, states, motion. Finish one layer across the whole screen before the next.
-7. **Verify by looking.** Render at 1440 and 390 wide, keyboard-only, reduced motion, and run Lighthouse on mobile. One look, one batch of fixes, one confirming look.
+7. **Verify by looking, phone first.** Render at 360 and 390 wide with touch emulation (`is_mobile`, `has_touch`, DPR 2-3), then 1440. Scroll the whole page on the phone and screenshot every section, the form with the keyboard open, and the footer. Also keyboard-only, reduced motion, and Lighthouse on mobile. One look, one batch of fixes, one confirming look.
 8. **SEO pass** for every public page with `seo.md`: server-rendered HTML, head tags, one h1, structured data, sitemap, Core Web Vitals. Pages behind a login get `noindex` instead.
 9. **Review and report** with `review.md`: direction, what changed, waived rules with reasons, checks that could not run, and the one piece of real material that would most improve it.
 
@@ -37,9 +38,10 @@ This file is the workflow and the hard floor. Load references only when the task
 
 1. **Tokens:** every colour and font comes from a variable declared once (`:root` or the project's theme). No stray hex values or font stacks.
 2. **Accessible by default:** text contrast 4.5:1 (large 3:1); every interactive element is a real `<button>`/`<a>`/input, reachable by keyboard, with an instant `:focus-visible` ring; icon-only buttons have `aria-label`; images have `alt`; zoom is never disabled.
-3. **Every state:** controls have default, hover, focus, active, disabled, loading, error. Screens have loading, empty, error and long-content states.
+3. **Every state, felt:** controls have default, hover, focus, active, disabled, loading, error, and each change gives visible feedback (press, focus ring, selection, validation, success) from the microinteraction table. Screens have loading, empty, error and long-content states.
+3b. **Forms match:** every input, select, date, number, slider, segmented choice and button in a form shares one height (48-52 px on phones), radius, border, font (16 px+) and focus ring, using the form kit; native controls are normalised, never left in their browser default look.
 4. **Motion is cheap and optional:** animate transform and opacity; never `transition: all`; never animate width, height, top, left; everything has a `prefers-reduced-motion` path; content is visible if scripts fail.
-5. **Layout holds:** no horizontal scroll at 390px; `min-width: 0` on flex/grid children with text; images have width and height; the container is capped and centred.
+5. **Layout holds on phones:** designed for 360-430 px first; no horizontal scroll at 360px; sticky and fixed bars never cover content, headings or the footer (`scroll-padding-top`, reserved bottom padding, bottom bars hide near forms and the footer); one primary action visible at a time; `min-width: 0` on flex/grid children with text; images have width and height; the container is capped and centred.
 6. **Honest content:** never invent metrics, testimonials, logos, reviews or features. Missing material becomes a labelled slot.
 7. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs, emoji as icons, tracked-uppercase eyebrows above headings, cards inside cards, identical icon-card grids as the whole page, pulsing dots that are not live, hype copy. Full list in `review.md`.
 8. **Hero discipline (Persuade pages):** headline, one supporting sentence and the primary action visible at 1280x800 without scrolling; one primary action, at most one secondary.

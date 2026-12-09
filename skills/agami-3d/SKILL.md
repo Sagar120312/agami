@@ -14,8 +14,9 @@ This file is the workflow and the hard floor. Load reference files only when the
 |---|---|
 | Setting a direction before building | `references/direction.md` |
 | Writing Three.js / R3F / Spline / model-viewer code | `references/threejs-core.md` |
-| Models, lighting, materials | `references/models-and-look.md` |
+| Models, lighting, materials, building a model in code, the polish pass | `references/models-and-look.md` |
 | Speed, mobile, fallbacks, WebGPU | `references/performance-and-fallbacks.md` |
+| Phone composition, quality tiers, touch, scroll stories on phones | `references/mobile-3d.md` (every page) |
 | The HTML/CSS page around the canvas | `references/page-craft.md` (use the `agami-ui` skill too when it is installed) |
 | Search visibility, Core Web Vitals, structured data for 3D pages | `references/seo.md` |
 | Animating the scene: scroll stories, camera moves, reveals | the `agami-motion` skill when installed, else `threejs-core.md` §5 |
@@ -35,7 +36,8 @@ This file is the workflow and the hard floor. Load reference files only when the
 4. **Write the direction** in five lines (product, character, world, moment, signature) before any code. For big or risky effects, offer 2 to 3 directions with their cost and let the user pick.
 5. **Choose the stack** (`threejs-core.md` §1).
 6. **Build in this order:** server-rendered (SSG/SSR) page skeleton in HTML with real text, headings, links and metadata, then the baseline scene, then at most two interaction patterns, then lighting and material polish, then motion, then fallbacks.
-7. **Verify by looking.** Render it (screenshot at desktop and phone width, normal and reduced motion) and batch fixes: one look, one fix batch, one confirming look.
+7. **Polish pass** (`models-and-look.md` §8): rim light, contact shadow, one glow, an entrance, idle life, atmosphere, detail at the closest camera.
+7b. **Verify by looking, phone first.** Render at 360 and 390 with touch emulation, then 1440, at every story beat, normal and reduced motion and batch fixes: one look, one fix batch, one confirming look.
 8. **SEO pass** with `seo.md`: poster as LCP, 3D lazy and client-only, distinct scenes on their own URLs, structured data, OG still.
 9. **Review** with `review.md` and report: direction, what was built, any waived rule with its reason, and the material the user should supply to make it better (real model, photos, numbers).
 
@@ -53,7 +55,9 @@ This file is the workflow and the hard floor. Load reference files only when the
 10. **No invented facts:** no made-up metrics, testimonials, logos or reviews. Missing material becomes a labelled slot for the user to fill.
 11. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs or orbs as filler, emoji as icons, tracked-uppercase eyebrow labels, cards inside cards, pulsing dots that are not live. (Full list in `review.md`.)
 12. **Findable:** search engines cannot read a canvas. All text, prices and links are HTML; the page is server-rendered or static; a poster image is the LCP element; the canvas box is reserved (no layout shift); the 3D loads after the page is interactive; Core Web Vitals stay good (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1).
-13. **Licences checked** for every downloaded model, HDRI and font.
+13. **Phones are designed, not shrunk:** the subject is framed per aspect ratio (top half on portrait), text panels stay readable, vertical scroll works from the canvas, and a quality tier keeps it smooth on mid-range phones.
+14. **Not basic:** procedural models get bevels, three levels of detail and real materials; every scene gets the polish pass.
+15. **Licences checked** for every downloaded model, HDRI and font.
 
 ## Defaults when nothing else decides
 

@@ -36,6 +36,8 @@ An element missing a state is not finished.
 - Warn before leaving with unsaved changes.
 - Checkbox/radio: label and control share one hit target.
 
+**Make every control match:** use the form kit in §9 so text inputs, selects, date pickers, number inputs, sliders, segmented choices and buttons share one height, radius, border, font and focus ring on every browser and phone.
+
 **The field:** border width never changes between states (move state to colour, background, outline). Reserve a transparent outline at rest so focus causes no shift. Reserve a ~24px right-edge slot for clear, error or spinner icons. Helper line reserves its height; the error replaces it. Input height matches the adjacent button. Textarea `resize: vertical`. Prefer native selects, checkboxes (`accent-color`) and radios; custom ones must keep native keyboard and screen-reader behaviour.
 
 ## 4. Overlays
@@ -62,3 +64,75 @@ Filters, tabs, pagination, sort and open panels live in query params so they sur
 ## 8. Touch
 
 `touch-action: manipulation`; intentional `-webkit-tap-highlight-color`; 44x44 targets; during drag disable text selection; hover effects need a tap path.
+
+## 9. Form kit (controls that match everywhere)
+
+Native controls render differently on iOS Safari, Android Chrome and desktop: dates are taller, selects get a grey gradient, sliders and number spinners differ. Normalise them once:
+
+```css
+:root{--ctl-h:52px;--ctl-r:12px;--ctl-bd:color-mix(in srgb,var(--ink) 22%,transparent)}
+.input,.select,input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;height:var(--ctl-h);margin:0;
+  padding:0 16px;border:1px solid var(--ctl-bd);border-radius:var(--ctl-r);background:var(--panel);color:var(--ink);
+  font:400 16px/1.2 var(--body);box-shadow:0 1px 0 rgb(0 0 0/.02);
+  transition:border-color .15s var(--ease),box-shadow .2s var(--ease),background-color .15s var(--ease)}
+input::placeholder{color:var(--ink3);opacity:1}
+@media (hover:hover){input:hover,select:hover{border-color:color-mix(in srgb,var(--ink) 40%,transparent)}}
+input:focus-visible,select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+/* select chevron */
+select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+/* date: same height and left-aligned value on iOS */
+input[type=date]{line-height:var(--ctl-h)}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
+/* number: no spinners */
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* range: one look everywhere */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--fill,50%) 100% no-repeat,var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);box-shadow:0 2px 6px rgb(0 0 0/.18);transition:transform .15s var(--ease)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}
+```
+Set `--fill` from script on input: `el.style.setProperty('--fill', (el.value-el.min)/(el.max-el.min)*100+'%')`.
+
+Rules:
+- One control height for inputs, selects, segmented options and buttons in a form (48-52 px on phones).
+- One radius family: controls share `--ctl-r`; the card around them is larger (inner = outer - padding).
+- Labels above fields, 6-8 px gap; helper/error text below with reserved height so nothing jumps.
+- Fields sit on the panel colour (white on light themes), never a grey fill that reads as disabled.
+- Segmented choices (radio groups) use the same height and radius, with a sliding selected indicator (§10).
+- Checkbox and radio: native with `accent-color`, 20-24 px, label in the same hit area.
+
+## 10. Microinteractions (feedback people can feel)
+
+Every tap, choice and entry gets a small, fast response. Keep them under 250 ms, on transform and opacity, and keep them under `prefers-reduced-motion` only where they carry meaning (colour, focus).
+
+| Moment | Response |
+|---|---|
+| Button press | `:active { transform: scale(.97) }` 100 ms, release springs back 200 ms; on touch also `@media (hover:none)` uses `:active` instead of hover |
+| Button hover (pointer devices) | background one step darker + 1 px lift of the label/icon, 150 ms |
+| Primary submit | label → spinner (width stays fixed) → check icon drawing in (stroke-dashoffset 300 ms) → result |
+| Field focus | border to accent + 4 px soft ring fading in 200 ms; label colour to ink |
+| Typing valid value | a small check fades in at the right edge after blur, not per keystroke |
+| Error on submit | message slides down 4 px + fades in; field shakes once (translateX ±4 px, 300 ms; skipped under reduced motion); focus moves to the first error |
+| Choice change (segmented, tabs) | a selected indicator slides under the choice (transform translateX, 250 ms) |
+| Card or swatch selected | border/ring scales in from .9 to 1 with a 200 ms ease-out; others fade back |
+| Number changes (EMI, price, totals) | tween the value over 300-500 ms with tabular figures |
+| Slider drag | thumb grows 1.15x while pressed; filled track follows |
+| Accordion | height via `grid-template-rows: 0fr → 1fr` (or `interpolate-size`), icon rotates 45° |
+| Success | panel cross-fades in, check draws, focus moves to the message |
+| Copy / save | inline "Copied" swap on the button for 1.5 s, no toast |
+
+```css
+.btn{transition:transform .2s var(--ease),background-color .15s var(--ease),box-shadow .2s var(--ease)}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+@keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.field.err input{animation:shake .3s}
+.seg{position:relative}.seg .thumb{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:calc(var(--ctl-r) - 4px);background:var(--ink);transform:translateX(calc(var(--i)*100%));transition:transform .25s var(--ease)}
+.check path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s var(--ease) .05s}.done .check path{stroke-dashoffset:0}
+```

@@ -55,3 +55,20 @@ function apply() {
 - One timeline, one `requestAnimationFrame` (renderer.setAnimationLoop).
 - Render on demand when nothing moves (after the scrub settles) if battery matters.
 - Keep draw calls low: merge static parts, InstancedMesh for repeated cells.
+
+## 7. Repertoire that makes 3D feel alive
+
+| Moment | Technique |
+|---|---|
+| **Entrance** | The subject arrives: a car drives in from off-screen with wheels turning (`spin = x / r`) and settles on its suspension (`y` overshoot 2-3 cm); a product rises and rotates into its hero angle; parts assemble. 1.2-2 s, once, after the poster fades. |
+| **Light-up** | Emissive strips power on with a quick double flicker (0 → .6 → .2 → 1.4) over 600 ms; bloom catches them on the high tier. |
+| **Idle life** | During holds: a slow turntable (0.08-0.15 rad/s), a breathing light (sine, 4-6 s period), a 1-2 cm float for products. Stops under reduced motion. |
+| **Energy flow** | Points or short dashes moving along a curve (`curve.getPointAt((t*speed + i/n) % 1)`) for charging, data or airflow. |
+| **Wave across cells** | InstancedMesh cells light by index with a moving front: `on = i/n < fill`, colour lerp per instance, `instanceColor.needsUpdate = true`. |
+| **Particles for atmosphere** | Dust kicked up on a climb, snow, sparks: 50-200 `Points` with a soft round sprite, lifetime-based opacity, wind drift. Half on phones, none on the low tier. |
+| **Suspension and weight** | Body pitches under acceleration, rolls slightly in turns, dips then recovers on landing. Small angles (2-6°). |
+| **Camera life** | Ease between beats; on holds, a tiny drift (sine, 1-2 cm). Never shake except for impacts. |
+| **Paint change** | Lerp colour over 400-600 ms with a quick sweep of a highlight across the body (move a spotlight or env rotation briefly). |
+| **Tap feedback** | Tapped part glows (emissive .3 for 300 ms) and its label appears. |
+
+Use one or two of these per beat; the story stays the subject.
