@@ -18,6 +18,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 | Speed, mobile, fallbacks, WebGPU | `references/performance-and-fallbacks.md` |
 | The HTML/CSS page around the canvas | `references/page-craft.md` (use the `agami-ui` skill too when it is installed) |
 | Search visibility, Core Web Vitals, structured data for 3D pages | `references/seo.md` |
+| Animating the scene: scroll stories, camera moves, reveals | the `agami-motion` skill when installed, else `threejs-core.md` §5 |
 | Something looks wrong | `references/debugging.md` |
 | Final review or an audit of existing code | `references/review.md` |
 

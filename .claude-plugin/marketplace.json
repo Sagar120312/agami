@@ -5,17 +5,24 @@
     "url": "https://github.com/Sagar120312"
   },
   "metadata": {
-    "description": "Agami: design skills for AI coding agents. UI/UX that looks made, not generated, and interactive 3D websites that run smoothly on phones."
+    "description": "Agami: design skills for AI coding agents. UI/UX that looks made, not generated, interactive 3D websites, and animation that explains."
   },
   "plugins": [
     {
       "name": "agami",
       "source": "./skills",
       "strict": false,
-      "skills": ["./agami-ui", "./agami-3d"],
-      "description": "Two design skills: agami-ui (UI and UX design, critique and audit) and agami-3d (Three.js, React Three Fiber, Spline 3D websites).",
-      "version": "1.1.0",
-      "author": { "name": "Sagar", "url": "https://github.com/Sagar120312" },
+      "skills": [
+        "./agami-ui",
+        "./agami-3d",
+        "./agami-motion"
+      ],
+      "description": "Three design skills: agami-ui (UI and UX design, critique and audit), agami-3d (Three.js, React Three Fiber, Spline 3D websites) and agami-motion (authored animation for web, 3D and reels).",
+      "version": "1.2.0",
+      "author": {
+        "name": "Sagar",
+        "url": "https://github.com/Sagar120312"
+      },
       "repository": "https://github.com/Sagar120312/agami",
       "license": "MIT",
       "category": "design"

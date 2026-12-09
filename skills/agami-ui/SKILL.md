@@ -58,7 +58,7 @@ This file is the workflow and the hard floor. Load references only when the task
 
 ## Related skill
 
-For pages with an interactive 3D scene (Three.js, React Three Fiber, Spline), also use `agami-3d` if it is installed.
+For pages with an interactive 3D scene (Three.js, React Three Fiber, Spline), also use `agami-3d`; for authored animation (hero sequences, scroll stories, animated charts), also use `agami-motion`, if installed.
 
 ## Working with other AI tools
 

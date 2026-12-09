@@ -1,0 +1,12 @@
+interface:
+  display_name: Agami Motion
+  short_description: Authored animation for websites, 3D scenes and reels.
+  default_prompts:
+    - "$agami-motion a scroll story for <product>"
+    - "$agami-motion animate this stat: <numbers>"
+    - "$agami-motion an exploded view of <object>"
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies: []

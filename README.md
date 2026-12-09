@@ -2,14 +2,15 @@
 
 *Agami (आगामी): "what is coming".*
 
-Two design skills for AI coding agents (Claude, Codex, Cursor, Gemini CLI, OpenCode and others that read skill files):
+Three design skills for AI coding agents (Claude, Codex, Cursor, Gemini CLI, OpenCode and others that read skill files):
 
 | Skill | What it does |
 |---|---|
 | **agami-ui** | Designs, redesigns, critiques and audits web and app interfaces: landing pages, dashboards, app screens, forms, components, flows. Makes them look made, not generated, and usable, accessible, SEO-friendly and production-ready. |
+| **agami-motion** | Plans and builds authored animation: hero sequences, scroll stories, animated charts and counters, exploded views, route and build-up animations, camera moves, and exports them as stills or video for reels. |
 | **agami-3d** | Builds interactive 3D websites with Three.js, React Three Fiber, Spline or model-viewer: product viewers, 3D heroes, configurators, scroll stories that look premium, run at 60fps on an average phone and still rank in search. |
 
-They work alone or together. For a 3D landing page, agami-3d builds the scene and agami-ui designs the page around it.
+They work alone or together. For a 3D landing page, agami-3d builds the scene, agami-motion choreographs it and agami-ui designs the page around it.
 
 ## Install
 
@@ -24,6 +25,7 @@ Install just one skill:
 ```bash
 npx skills add Sagar120312/agami --skill agami-ui
 npx skills add Sagar120312/agami --skill agami-3d
+npx skills add Sagar120312/agami --skill agami-motion
 ```
 
 ### Claude Code plugin
@@ -35,14 +37,14 @@ npx skills add Sagar120312/agami --skill agami-3d
 
 ### Claude app (claude.ai, desktop, mobile)
 
-Download `agami-ui.skill` and/or `agami-3d.skill` from the [`dist/`](dist) folder (or the latest Release) and upload them as skills in Claude's settings. Your plan and organization must allow custom skills.
+Download `agami-ui.skill`, `agami-3d.skill` and/or `agami-motion.skill` from the [`dist/`](dist) folder (or the latest Release) and upload them as skills in Claude's settings. Your plan and organization must allow custom skills.
 
 ### Manual
 
 Copy a folder from `skills/` into your agent's skills folder, for example:
 ```bash
 git clone https://github.com/Sagar120312/agami.git
-cp -r agami/skills/agami-ui agami/skills/agami-3d ~/.claude/skills/
+cp -r agami/skills/agami-ui agami/skills/agami-3d agami/skills/agami-motion ~/.claude/skills/
 ```
 For agents without skill support, point them at `AGENTS.md`, which tells them where the instructions live.
 
@@ -56,6 +58,8 @@ Use agami-ui to critique src/app/dashboard/page.tsx
 Use agami-ui to audit this project for accessibility and UX
 Use agami-3d to build a landing page with a 3D sneaker hero (I have sneaker.glb)
 Use agami-3d to review src/scene.js for mobile performance
+Use agami-motion to turn our product page into a scroll story
+Use agami-motion to animate 0 to 100K followers as a reel
 ```
 
 ## What is inside
@@ -82,6 +86,14 @@ skills/
     references/seo.md             SEO for canvas pages: HTML-first, poster as LCP, per-scene URLs
     references/debugging.md       symptom -> fix table
     references/review.md          checks, tells, pre-launch
+  agami-motion/
+    SKILL.md                      workflow + the hard floor for animation
+    references/choreography.md    beats, staging, timing, easing, payoff
+    references/timeline.md        time-driven code, GSAP, ScrollTrigger, CSS, WAAPI, R3F
+    references/recipes.md         line draw + count-up, exploded view, route + pin, build-up, labels
+    references/3d-motion.md       camera moves, part animation, scroll story pattern
+    references/styles.md          animation styles and their rules
+    references/export-and-check.md stills, contact sheets, safe areas, video export
 ```
 
 Each skill loads only the reference files a task needs, so it stays light on context.
@@ -96,7 +108,7 @@ Each skill loads only the reference files a task needs, so it stays light on con
 
 ## Credits
 
-Agami builds on ideas from [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0), [hallmark](https://github.com/Nutlope/hallmark) (MIT), [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT) and the free guide *Build 3D Websites That Actually Feel Alive* by Designed by Russ. All text is rewritten; see each skill's `CREDITS.md` for exactly what came from where.
+Agami builds on ideas from [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) by Artem Novitckii (MIT), [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0), [hallmark](https://github.com/Nutlope/hallmark) (MIT), [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT) and the free guide *Build 3D Websites That Actually Feel Alive* by Designed by Russ. All text is rewritten; see each skill's `CREDITS.md` for exactly what came from where.
 
 ## Licence
 
