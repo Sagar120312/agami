@@ -132,4 +132,4 @@ Agami builds on ideas from [claude-animation-skills](https://github.com/artemnov
 
 ## Licence
 
-MIT for original Agami content. Adapted parts keep their source licences, as listed in `CREDITS.md`.
+[MIT](LICENSE) © 2026 Sagar. Free to use, copy, modify and share, including commercially; keep the licence notice. Parts adapted from other projects keep their own licences, listed in each skill's `CREDITS.md` (see [NOTICE](NOTICE)).
