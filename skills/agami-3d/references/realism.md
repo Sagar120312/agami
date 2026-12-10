@@ -88,7 +88,7 @@ Works in a plain Linux shell with no GPU (CPU path tracing with denoising; ~15 s
 
 ## 8. Presenting renders like the best rendering sites
 
-- **Before/after slider:** "Live 3D" vs "Studio render" (or sketch vs render) at the same camera; a draggable handle with a keyboard-operable range input underneath, labelled sides, starting at 50%.
+- **Before/after slider:** "Live 3D" vs "Studio render" (or sketch vs render) at the same camera, starting at 50%. Build it to `agami-ui` interaction-and-states §13: pointer events with capture on the frame (tap jumps, drag follows, `touch-action: pan-y`), a native range kept only for keyboard and screen readers (`pointer-events:none`), side labels as real buttons that jump to that side, an intro wiggle that stops on the first touch, and the knob kept inside the frame. Then run `interaction_check.py`.
 - **Gallery:** 3-6 large renders, one idea per frame (studio, night, profile, detail), generous spacing, a lightbox on tap.
 - **Looping video or frame sequence** of a camera move for the hero when budget allows.
 - Label honestly: "Rendered from our 3D model" for renders; never present renders as photographs of a real product.

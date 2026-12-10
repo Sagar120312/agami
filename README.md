@@ -77,6 +77,7 @@ skills/
     references/motion.md          motion thesis, timing, properties, reduced motion
     references/seo.md             rendering, head tags, structured data, Core Web Vitals, AI search
     references/realism-audit.md   every visible layer graded real, styled or fake-real, after building
+    scripts/interaction_check.py  proves every control works: hit test, target size, fake buttons, real touch and mouse drags
     references/review.md          audit format, checklist, AI-template tells
   agami-3d/
     SKILL.md                      workflow + the hard floor for 3D
@@ -117,6 +118,7 @@ Each skill loads only the reference files a task needs, so it stays light on con
 - **Built to be found.** Server-rendered HTML, clean metadata, structured data and good Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1) on every public page, following Google's current Search and AI-features guidance, with no keyword stuffing or tricks.
 - **Phones first, both themes.** Every page, form and 3D scene ships light and dark modes and is checked at 360 and 390 px with touch before desktop.
 - **Real light.** Photoreal results come from real HDRI lighting, physics-driven motion and path-traced renders, shown honestly.
+- **Every control works, every time.** A test script taps, drags and keys through every control on a phone and on desktop, and catches things that look clickable but aren't, covered targets, small targets and animations that fight the visitor.
 - **Realism audit, every layer.** After building, every visible layer (sky, terrain, ground, model, materials, light, shadows, atmosphere, images, UI, motion) is graded real, styled on purpose or fake-real, on phone and desktop in both themes. Nothing ships that pretends to be real and fails.
 - **Studio craft.** Lessons from Lusion (award-winning WebGL studio) and the official three.js examples: bake what doesn't need to be live, make a pre-rendered world and a live object agree, keep WebGL in sync with native scroll, and hold effects back.
 - **Real models in minutes.** A reference image and prompt for AI image-to-3D tools (Tripo, Meshy, Rodin), then an intake script that orients, scales, names and compresses the model for the web.

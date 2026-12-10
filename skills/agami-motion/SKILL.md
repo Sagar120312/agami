@@ -54,6 +54,7 @@ Small UI motion (button press, focus, validation, selection, number tweens, menu
 11. **Alive, not static:** a 3D or hero scene has an entrance, idle life during holds and a response to input (see `3d-motion.md` §7), all within the performance tier.
 
 12. **Realism audit done:** after implementing everything, every mover has passed `realism-audit.md`: mass and inertia on heavy things, wheels matched to speed, sky, light and shadows changing together, atmosphere that drifts rather than pops. The table is reported.
+13. **Animation yields to the visitor:** an intro, wiggle, autoplay or carousel timer on an interactive element stops for good on the first `pointerdown`, `keydown`, `focus` or `input`; reveals around controls take 0.5 s or less and move 12 px or less, so taps land.
 
 ## Defaults
 

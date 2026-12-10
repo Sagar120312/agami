@@ -27,6 +27,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 | Rendered sky and mountain backdrops (day, golden, dusk, night) | `scripts/terrain_backdrop.py` and `realism-audit.md` §3 |
 | Studio craft from Lusion and the three.js examples: bake vs live, backdrop and object agreeing, scroll sync, restraint, which example to reach for | `references/studio-craft.md` |
 | Baked contact shadow under a product | `scripts/bake_contact_shadow.py` |
+| Prove every control over or around the scene works by touch, mouse and keyboard | `scripts/interaction_check.py` |
 | Something looks wrong | `references/debugging.md` |
 | Final review or an audit of existing code | `references/review.md` |
 
@@ -44,7 +45,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 5. **Choose the stack** (`threejs-core.md` §1).
 6. **Build in this order:** server-rendered (SSG/SSR) page skeleton in HTML with real text, headings, links and metadata, then the baseline scene, then at most two interaction patterns, then lighting and material polish, then motion, then fallbacks.
 7. **Polish pass** (`models-and-look.md` §8): rim light, contact shadow, one glow, an entrance, idle life, atmosphere, detail at the closest camera.
-7b. **Verify by looking, phone first.** Render at 360 and 390 with touch emulation, then 1440, at every story beat, normal and reduced motion and batch fixes: one look, one fix batch, one confirming look.
+7b. **Verify by looking and by using, phone first.** Run `scripts/interaction_check.py` so hotspots, sliders, swatches and buttons over the scene are proven to work by touch and mouse; layers over the canvas have `pointer-events:none` unless they are controls. Render at 360 and 390 with touch emulation, then 1440, at every story beat, normal and reduced motion and batch fixes: one look, one fix batch, one confirming look.
 8. **SEO pass** with `seo.md`: poster as LCP, 3D lazy and client-only, distinct scenes on their own URLs, structured data, OG still.
 8b. **Realism audit** with `realism-audit.md` after everything is built: every story beat, phone and desktop, light and dark; every layer back to front (sky, stars, terrain, ground, model, materials, light, shadows, atmosphere, glow, motion, images, UI over the scene) graded real, styled on purpose or fake-real; every fake-real layer fixed, then re-shot.
 9. **Review** with `review.md` and report: direction, what was built, any waived rule with its reason, and the material the user should supply to make it better (real model, photos, numbers).
@@ -58,7 +59,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 5. **Reduced motion respected:** no auto-rotate, parallax or scroll tweens (or about 20% strength) under `prefers-reduced-motion`. Every non-essential loop stops off-screen.
 6. **Fallbacks exist:** a poster image shows first and stays when WebGL is missing; content is readable with scripts off. The canvas has `role="img"` and an `aria-label`.
 7. **Budgets met:** hero model under about 3 MB compressed, under 300k triangles, under 100 draw calls, textures 1 to 2K, at most one shadow-casting light.
-8. **Hover has a tap equivalent;** every interactive control has a visible `:focus-visible` state.
+8. **Hover has a tap equivalent;** every interactive control has a visible `:focus-visible` state. Controls over or beside the scene pass `scripts/interaction_check.py`.
 9. **Animate only cheap properties in the DOM:** transform and opacity (filters and clip-path only when smooth). Never `transition: all`; never animate width, height, top, left.
 10. **No invented facts:** no made-up metrics, testimonials, logos or reviews. Missing material becomes a labelled slot for the user to fill.
 11. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs or orbs as filler, emoji as icons, tracked-uppercase eyebrow labels, cards inside cards, pulsing dots that are not live. (Full list in `review.md`.)

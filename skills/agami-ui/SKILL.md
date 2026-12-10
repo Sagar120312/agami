@@ -16,7 +16,8 @@ This file is the workflow and the hard floor. Load references only when the task
 | Colour, type, spacing, radius, icons, tokens | `references/visual-system.md` |
 | Page structure, landing pages, app shells, dashboards, responsive | `references/layout.md` |
 | Phone layout, sticky bars, touch, keyboards, mobile forms | `references/mobile.md` (every page) |
-| Controls, forms (matched form kit), microinteractions, modals, loading and empty states | `references/interaction-and-states.md` |
+| Controls, forms (matched form kit), microinteractions, modals, loading and empty states; controls that always work (§13) | `references/interaction-and-states.md` |
+| Prove every control works by touch, mouse and keyboard | `scripts/interaction_check.py` |
 | Flows, onboarding, cognitive load, UX copy, edge cases, i18n | `references/ux-flows.md` |
 | Animation and transitions | `references/motion.md` |
 | Search and AI-search visibility, metadata, structured data, Core Web Vitals | `references/seo.md` (every public page) |
@@ -31,7 +32,7 @@ This file is the workflow and the hard floor. Load references only when the task
 4. **Ask once, in one message** (skip if the prompt answers it, or nobody is there): real material available (screenshots, photos, numbers, quotes, logos), the audience, the one action the screen should drive, the tone as concrete words. On "go ahead", infer and state the guesses in one line.
 5. **Write the direction** (five lines) for new work and redesigns. For bold or risky ideas, offer 2 or 3 directions with trade-offs and let the user choose.
 6. **Build in order:** structure and real copy, then spacing, colour, icons, type, layout, details, states, motion. Finish one layer across the whole screen before the next.
-7. **Verify by looking, phone first, in both themes.** Render at 360 and 390 wide with touch emulation (`is_mobile`, `has_touch`, DPR 2-3), then 1440, each in light and dark (`color_scheme`). Scroll the whole page on the phone and screenshot every section, the form with the keyboard open, and the footer. Also keyboard-only, reduced motion, and Lighthouse on mobile. One look, one batch of fixes, one confirming look.
+7. **Verify by looking and by using, phone first, in both themes.** Run `scripts/interaction_check.py` (every control hit-tested, every slider dragged by touch and mouse, keyboard checked) and fix until it passes. Render at 360 and 390 wide with touch emulation (`is_mobile`, `has_touch`, DPR 2-3), then 1440, each in light and dark (`color_scheme`). Scroll the whole page on the phone and screenshot every section, the form with the keyboard open, and the footer. Also keyboard-only, reduced motion, and Lighthouse on mobile. One look, one batch of fixes, one confirming look.
 8. **SEO pass** for every public page with `seo.md`: server-rendered HTML, head tags, one h1, structured data, sitemap, Core Web Vitals. Pages behind a login get `noindex` instead.
 9. **Realism audit** with `realism-audit.md` after everything is built: screenshot every section (phone and desktop, light and dark), list every visible layer back to front, grade each real, styled on purpose or fake-real, and fix every fake-real layer before handing over.
 10. **Review and report** with `review.md`: direction, what changed, waived rules with reasons, checks that could not run, and the one piece of real material that would most improve it.
@@ -44,6 +45,7 @@ This file is the workflow and the hard floor. Load references only when the task
 3c. **Light and dark modes:** every UI ships both, following the system setting with a visible toggle that remembers the choice, no flash on load, and each screen checked in both (`visual-system.md` §10).
 3d. **Not cluttered:** one idea per section, one primary action per screen, generous spacing, few facts per card (`layout.md` §7).
 3b. **Forms match:** every input, select, date, number, slider, segmented choice and button in a form shares one height (48-52 px on phones), radius, border, font (16 px+) and focus ring, using the form kit; native controls are normalised, never left in their browser default look.
+3e. **Every control works, every time:** anything that looks clickable is a real control and anything clickable looks it; custom drags use pointer events with capture (never an invisible range as the touch surface); global control styles can't shrink a component's hit area; intros and autoplay stop on the first touch; targets are 44×44 and uncovered. `scripts/interaction_check.py` passes on phone and desktop (`interaction-and-states.md` §13).
 4. **Motion is cheap and optional:** animate transform and opacity; never `transition: all`; never animate width, height, top, left; everything has a `prefers-reduced-motion` path; content is visible if scripts fail.
 5. **Layout holds on phones:** designed for 360-430 px first; no horizontal scroll at 360px; sticky and fixed bars never cover content, headings or the footer (`scroll-padding-top`, reserved bottom padding, bottom bars hide near forms and the footer); one primary action visible at a time; `min-width: 0` on flex/grid children with text; images have width and height; the container is capped and centred.
 6. **Honest content:** never invent metrics, testimonials, logos, reviews or features. Missing material becomes a labelled slot.

@@ -89,7 +89,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
 input[type=number]{-moz-appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 /* range: one look everywhere */
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;touch-action:pan-y}
+/* :where() keeps this global rule at zero specificity so a component (a before/after slider, a scrubber) can restyle
+   its own range without losing a cascade fight; 44px tall so the whole row is a touch target */
+:where(input[type=range]){-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(var(--accent),var(--accent)) 0/var(--fill,50%) 100% no-repeat,var(--line)}
 input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
 input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--accent)}
@@ -191,3 +193,19 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
 .check.on{background:linear-gradient(180deg,var(--accent-light),var(--accent));box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 6px 14px -6px var(--accent)}
 ```
 Add matching `-moz-` rules for Firefox (track, progress, thumb). Keep 44 px+ hit areas, visible focus and 4.5:1 text contrast; depth never replaces a clear label or state.
+
+## 13. Controls that always work (touch, mouse, keyboard)
+
+A control that works "sometimes" is worse than none. These rules come from a real bug: a before/after slider whose handle wouldn't move on a phone and whose two side labels looked like buttons but did nothing. Root causes were an invisible range input used as the drag surface, a global `input[type=range]{height:36px}` that won the cascade and shrank that surface to a thin strip, an intro wiggle that kept resetting the value while the visitor dragged, and pill labels styled like buttons.
+
+1. **Looks clickable means is clickable, and the other way round.** A pill or chip with a background and border reads as a button. Make it a real `<button>` that does the obvious thing (the "Live 3D" / "Render" labels jump the slider to that side and show `aria-pressed`), or restyle it as plain text. Never put `cursor:pointer` on something that does nothing.
+2. **Custom drag controls** (before/after, scrubbers, knobs, carousels):
+   - handle `pointerdown/move/up/cancel` on the container with `setPointerCapture`; jump to the tapped point on `pointerdown`; `touch-action: pan-y` so vertical page scroll still works; `user-select:none`; images inside get `pointer-events:none` and `-webkit-user-drag:none`
+   - keep a native range (or `role="slider"` with `aria-valuenow`) for keyboard and screen readers, with `pointer-events:none` so it never intercepts touches
+   - never use an invisible native range as the touch surface: iOS Safari only drags a range from its thumb, and global range styles can shrink it
+   - keep the knob fully inside the frame at 0% and 100%
+3. **Global control styles never reach into components.** Write form-kit rules with `:where()` (zero specificity) or scope them (`.field input[type=range]`), and give component controls a selector that wins. After styling, check the real hit box, not the picture.
+4. **Animations yield.** Any intro, autoplay, wiggle or carousel timer stops for good on the visitor's first `pointerdown`, `keydown`, `focus` or `input` on that control.
+5. **Reveals don't move controls far.** A section that contains controls reveals in 0.5 s or less and moves 12 px or less, so a tap during the reveal still lands.
+6. **Targets and covers.** Every target is at least 44×44 on touch screens (inline text links excepted), and nothing sits on top of it: sticky bars, cookie banners, overlays, decorative layers and canvases get `pointer-events:none` or move out of the way.
+7. **Prove it.** Run `scripts/interaction_check.py` against the page (phone and desktop). It hit-tests every control, flags small targets and things that look clickable but aren't, drags every slider by touch and mouse on arrival and after settling, taps the track, and presses arrow keys. It must pass before handing over.
