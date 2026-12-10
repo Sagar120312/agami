@@ -72,3 +72,21 @@ function apply() {
 | **Tap feedback** | Tapped part glows (emissive .3 for 300 ms) and its label appears. |
 
 Use one or two of these per beat; the story stays the subject.
+
+## 8. Secondary motion with springs (realism)
+
+Realistic objects lag, settle and lean. Drive them with a spring-damper from the primary motion, not with hand-made keyframes:
+```js
+// per frame: v = dx/dt, a = dv/dt, yawRate = dYaw/dt
+const targetPitch = clamp(a * 0.004, -0.055, 0.055);    // squat on launch, dive on braking
+pitchVel += (-90 * (pitch - targetPitch) - 10 * pitchVel) * dt; pitch += pitchVel * dt;
+const targetRoll = clamp(-yawRate * 0.05, -0.05, 0.05);  // lean in turns
+rollVel += (-80 * (roll - targetRoll) - 9 * rollVel) * dt; roll += rollVel * dt;
+body.rotation.z = pitch; body.rotation.x = roll;           // body moves, wheels stay planted
+steer = damp(steer, clamp(yawRate * 0.6, -0.4, 0.4), 8, dt); frontWheels.forEach(w => w.rotation.y = steer);
+```
+Clamp `dt` (≤ 0.05 s) for stability. Off under reduced motion.
+
+## 9. Pre-rendered frame sequences
+
+For film-quality motion (path-traced light, real reflections), render frames offline and scrub them with scroll; see `agami-3d` `references/realism.md` §4. Combine with live accents (labels, glows) drawn on top.

@@ -85,6 +85,7 @@ skills/
     references/performance-and-fallbacks.md  budgets, lazy loading, reduced motion, a11y, mobile
     references/page-craft.md      the HTML page around the canvas
     references/mobile-3d.md       phone composition, quality tiers, touch, scroll stories on phones
+    references/realism.md         photoreal routes, real assets, HDRI, physics, path-traced stills, frame sequences
     references/seo.md             SEO for canvas pages: HTML-first, poster as LCP, per-scene URLs
     references/debugging.md       symptom -> fix table
     references/review.md          checks, tells, pre-launch
