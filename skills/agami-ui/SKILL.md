@@ -6,7 +6,7 @@ license: MIT (adapted parts keep their own licenses, see CREDITS.md)
 
 # Agami UI
 
-Design interfaces that a real designer would sign: a clear point of view, deliberate values, honest content, every state handled. Quiet chrome, one memorable moment, nothing generic.
+Design interfaces that a real designer would sign: a clear point of view, deliberate values, honest content, every state handled, at the right energy (calm tools, vivid consumer pages), never flat and never generic.
 
 This file is the workflow and the hard floor. Load references only when the task needs them:
 
@@ -26,7 +26,7 @@ This file is the workflow and the hard floor. Load references only when the task
 
 1. **Read the project first.** `package.json`, framework, Tailwind config, `:root` tokens, fonts, `DESIGN.md`, existing components. A real brand and a working system win over your taste.
 2. **Name the job.** New surface, redesign (replace the look, keep content and function), refinement (keep the identity, fix what is asked), critique or audit (report only, change nothing until asked).
-3. **Pick the surface mode** (`direction.md`): Persuade, Operate, Read or Experience. It sets how expressive the design may be.
+3. **Pick the surface mode and the energy** (`direction.md` §1 and §8): Persuade, Operate, Read or Experience; calm, balanced or vivid. Consumer Persuade pages default to vivid. If the user calls the result dull, move every layer one step up.
 4. **Ask once, in one message** (skip if the prompt answers it, or nobody is there): real material available (screenshots, photos, numbers, quotes, logos), the audience, the one action the screen should drive, the tone as concrete words. On "go ahead", infer and state the guesses in one line.
 5. **Write the direction** (five lines) for new work and redesigns. For bold or risky ideas, offer 2 or 3 directions with trade-offs and let the user choose.
 6. **Build in order:** structure and real copy, then spacing, colour, icons, type, layout, details, states, motion. Finish one layer across the whole screen before the next.
@@ -43,14 +43,15 @@ This file is the workflow and the hard floor. Load references only when the task
 4. **Motion is cheap and optional:** animate transform and opacity; never `transition: all`; never animate width, height, top, left; everything has a `prefers-reduced-motion` path; content is visible if scripts fail.
 5. **Layout holds on phones:** designed for 360-430 px first; no horizontal scroll at 360px; sticky and fixed bars never cover content, headings or the footer (`scroll-padding-top`, reserved bottom padding, bottom bars hide near forms and the footer); one primary action visible at a time; `min-width: 0` on flex/grid children with text; images have width and height; the container is capped and centred.
 6. **Honest content:** never invent metrics, testimonials, logos, reviews or features. Missing material becomes a labelled slot.
-7. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs, emoji as icons, tracked-uppercase eyebrows above headings, cards inside cards, identical icon-card grids as the whole page, pulsing dots that are not live, hype copy. Full list in `review.md`.
+7. **Not dull, not slop:** depth from an elevation scale (`--sh-1..3`), buttons that visibly answer taps, colour fields and atmosphere from the product's world, at the energy chosen. Still no AI-template tells: no purple-to-blue gradients, gradient text, glowing blobs, emoji as icons, tracked-uppercase eyebrows above headings, cards inside cards, identical icon-card grids as the whole page, pulsing dots that are not live, hype copy. Full list in `review.md`.
 8. **Hero discipline (Persuade pages):** headline, one supporting sentence and the primary action visible at 1280x800 without scrolling; one primary action, at most one secondary.
 9. **Findable:** public pages ship server-rendered or static HTML with the main content, a unique title and meta description, a canonical URL, one `<h1>` and ordered headings, real `<a href>` links, alt text, and Core Web Vitals in the good range (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1). No keyword stuffing, hidden text or near-duplicate pages.
 10. **Refinement preserves:** when refining, keep features, content, section order and brand; change only what was asked. Ask before replacing factual copy.
 
 ## Defaults when nothing else decides
 
-- Spacing on a 4px grid. One neutral ramp tinted toward the product's world, three text roles, one accent.
+- Spacing on a 4px grid. One neutral ramp tinted toward the product's world, three text roles, one accent; colour fields from the world for vivid pages.
+- Elevation: `--sh-1/2/3` layered shadows; buttons from the button motion kit (`interaction-and-states.md` §11).
 - One interface typeface (plus at most one partner), weights 400 to 600, sentence case, body 16px+.
 - Icons from the project's set, else lucide, 16 to 18px, 1.5 stroke.
 - Easing `cubic-bezier(0.22, 1, 0.36, 1)`; 120 to 180ms feedback, 300 to 500ms entrances.

@@ -136,3 +136,36 @@ Every tap, choice and entry gets a small, fast response. Keep them under 250 ms,
 .seg{position:relative}.seg .thumb{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--n));border-radius:calc(var(--ctl-r) - 4px);background:var(--ink);transform:translateX(calc(var(--i)*100%));transition:transform .25s var(--ease)}
 .check path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s var(--ease) .05s}.done .check path{stroke-dashoffset:0}
 ```
+
+## 11. Button motion kit
+
+A button must visibly answer a tap on a phone, where there is no hover. Use more of the kit as the energy dial rises (`direction.md` §8).
+
+| Layer | Calm | Balanced | Vivid |
+|---|---|---|---|
+| Press | scale .98 | scale .96 + shadow shrinks | scale .95, shadow shrinks, release with a small spring |
+| Tap ripple | none | none | circle expands from the touch point, 450 ms |
+| Hover (pointer only) | colour step | colour step + 1 px lift | lift 2 px, larger accent shadow, sheen sweeps across |
+| Icon | none | none | arrow nudges 3 px right on hover and press |
+| Attention | none | none | primary hero CTA gets one sheen sweep every ~6 s while idle (off under reduced motion) |
+
+```css
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s var(--ease),background-color .2s var(--ease)}
+.btn:active{transform:scale(.95);transition-duration:.09s;box-shadow:0 4px 10px -6px rgb(0 0 0/.35)}
+.btn .rip{position:absolute;border-radius:50%;background:currentColor;opacity:.28;transform:scale(0);pointer-events:none;animation:rip .5s var(--ease) forwards;z-index:-1}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgb(255 255 255/.35) 50%,transparent 65%);transform:translateX(-120%);z-index:-1}
+@media (hover:hover){.btn-primary:hover::after{transition:transform .7s var(--ease);transform:translateX(120%)}}
+.btn .arr{transition:transform .25s var(--ease)}
+@media (hover:hover){.btn:hover .arr{transform:translateX(3px)}}.btn:active .arr{transform:translateX(3px)}
+```
+```js
+// ripple from the touch point
+document.addEventListener('pointerdown', e => {
+  const b = e.target.closest('.btn'); if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2, i = document.createElement('span');
+  i.className = 'rip'; i.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s/2}px;top:${e.clientY - r.top - s/2}px`;
+  b.appendChild(i); setTimeout(() => i.remove(), 600);
+});
+```
+Cards and tiles that can be chosen get the same treatment: press scale .98, lift and `--sh-3` on hover, an accent ring and check when selected.

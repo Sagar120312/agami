@@ -49,3 +49,19 @@ After an audit, be honest about scale:
 - **Heavy slop** across colour, type, icons and copy: full process.
 - **Light slop**, mostly designed: fix only what was found, keep palette, type and layout; suggest bigger ideas in the report.
 - **No slop:** say so; suggest two or three small refinements with exact values. Never change a good screen just to make it different.
+
+## 8. Energy dial: calm, balanced or vivid
+
+Restraint is a setting, not the default. Choose the energy from the audience, the brand and the user's taste, write it in the direction, and apply it to every layer.
+
+| | Calm | Balanced | Vivid |
+|---|---|---|---|
+| Fits | Tools, dashboards, docs, finance, health | Most SaaS and service sites | Consumer launches, cars, fashion, food, travel, events, games, portfolios |
+| Surfaces | Flat neutral, hairlines | Neutral with 2 elevation levels | Colour fields per section, 3 elevation levels, atmosphere (sky, light, texture from the world) |
+| Cards | Border only | Border + small shadow | Layered shadow, lift on hover/press, selected glow in the accent |
+| Buttons | Colour step on hover, small press | Press + hover lift | Press with spring, tap ripple, light sheen, icon nudge, accent shadow |
+| Motion | Feedback only | Feedback + one entrance | Scroll reveals for every section, an authored hero moment, idle life |
+
+- **Default for Persuade pages selling to consumers: vivid.** Default for Operate and Read: calm or balanced.
+- If the user says the page is dull, flat or boring, move one step up the dial on every layer, not just one element.
+- Vivid is never slop: colour and light come from the product's world (a sky, a material, a place), shadows are neutral or tinted toward the brand, and the AI-template tells in `review.md` stay banned.

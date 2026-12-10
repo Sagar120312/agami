@@ -99,13 +99,22 @@ Change nothing until the user asks.
 - Copy: "Welcome back! 👋", "Supercharge your workflow", "Seamless", "Unlock", exclamation marks, "Loved by 10,000+ teams" without proof
 - Everything centred and stacked; every section the same composition
 
-## 5. Final tests
+## 5. Dull test (run when the energy is balanced or vivid)
+
+- [ ] At least two elevation levels are visible on the first two screens (cards are not flat on the page)
+- [ ] Every primary button visibly answers a tap on a phone (press, ripple or both) and a hover on desktop
+- [ ] Each section has its own colour field or atmosphere; the page is not one flat background top to bottom
+- [ ] Sections reveal as they scroll in; the hero has an authored moment
+- [ ] Selected and hovered tiles lift and glow; nothing important looks disabled or grey
+- [ ] Squint test: the page has a clear light/dark and colour rhythm, not an even grey
+
+## 6. Final tests
 
 - **Mirror:** would it fit a competitor? Push harder.
 - **Removal:** remove each effect. Missed? Keep it. Not missed? Cut it.
 - **Device:** smooth and usable on a mid-range phone?
 - **Context:** right for this audience and brand?
 
-## 6. Report
+## 7. Report
 
 Direction; a few lines per layer on what changed; rules waived and why; checks not run in this environment; claims needing confirmation; the one piece of real material that would most improve it.

@@ -41,10 +41,21 @@ Hairline borders: primary text at 6-10% opacity.
 - On coloured surfaces, tint secondary text from that hue, never plain grey.
 - Dark mode: `color-scheme: dark`, matching `<meta name="theme-color">`, explicit colours on native `<select>`.
 
-## 3. Depth
+## 3. Depth and elevation
 
-- Dark: surface steps plus hairlines; an active element can carry `inset 0 1px 0 rgba(255,255,255,0.12)`.
-- Light: `0 1px 2px rgba(0,0,0,.05)` small, `0 8px 24px rgba(0,0,0,.06)` floating. Shadows always have offset and blur; zero-offset coloured halos are decoration.
+Use an elevation scale, not one-off shadows. Shadows are layered (a tight contact shadow plus a soft ambient one), tinted slightly toward the page's warm or cool cast, never pure black.
+
+```css
+:root{
+  --sh-1:0 1px 2px rgb(30 20 10/.06),0 2px 6px rgb(30 20 10/.06);                 /* resting card, input */
+  --sh-2:0 2px 4px rgb(30 20 10/.06),0 12px 28px -8px rgb(30 20 10/.16);          /* raised card, panel */
+  --sh-3:0 4px 10px rgb(30 20 10/.08),0 28px 56px -16px rgb(30 20 10/.28);        /* hover, selected, modal */
+  --sh-accent:0 10px 24px -10px color-mix(in srgb,var(--accent) 70%,transparent); /* primary button */
+}
+```
+- Calm energy: hairlines and `--sh-1` at most. Balanced: `--sh-1` and `--sh-2`. Vivid: all three, plus lift on hover/press (`translateY(-4px)` with `--sh-3`).
+- Dark themes: shadows barely show, so raise surfaces one step lighter and add a 1 px top highlight (`inset 0 1px 0 rgb(255 255 255/.06)`).
+- A primary button may carry a soft accent-tinted shadow (with offset and blur). Zero-offset neon halos stay banned.
 - No hard offset shadows (`4px 4px 0`) unless the world is genuinely neo-brutalist.
 
 ## 4. Spacing

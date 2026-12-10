@@ -102,7 +102,7 @@ Each skill loads only the reference files a task needs, so it stays light on con
 
 ## Principles
 
-- **One bright moment, quiet chrome.** Rich colour and motion go in one place; everything else is calm.
+- **The right energy.** Calm for tools, vivid for consumer pages: depth, colour fields, buttons that answer every tap. If it feels dull, turn every layer up a step.
 - **Direction before pixels.** Product, character, world, moment and signature are written down before any code.
 - **A floor that is never waived:** accessibility, every state, honest content, no AI-template tells.
 - **Built to be found.** Server-rendered HTML, clean metadata, structured data and good Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1) on every public page, following Google's current Search and AI-features guidance, with no keyword stuffing or tricks.

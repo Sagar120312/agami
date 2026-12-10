@@ -1,6 +1,6 @@
 # The page around the canvas
 
-The 3D is the moment. The HTML around it should read as designed: quiet chrome, deliberate values, honest copy.
+The 3D is the moment. The HTML around it should read as designed at the energy the brand needs (see agami-ui direction.md §8): depth, colour fields and responsive buttons for vivid consumer pages; deliberate values and honest copy always.
 
 ## 1. Tokens
 
