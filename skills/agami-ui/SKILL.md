@@ -52,6 +52,7 @@ This file is the workflow and the hard floor. Load references only when the task
 
 - Spacing on a 4px grid. One neutral ramp tinted toward the product's world, three text roles, one accent; colour fields from the world for vivid pages.
 - Elevation: `--sh-1/2/3` layered shadows; buttons from the button motion kit (`interaction-and-states.md` §11).
+- Vivid pages: tactile controls (recessed fields, raised glossy slider beads and selector keys) and glass cards over a real backdrop (`visual-system.md` §9, `interaction-and-states.md` §12).
 - One interface typeface (plus at most one partner), weights 400 to 600, sentence case, body 16px+.
 - Icons from the project's set, else lucide, 16 to 18px, 1.5 stroke.
 - Easing `cubic-bezier(0.22, 1, 0.36, 1)`; 120 to 180ms feedback, 300 to 500ms entrances.

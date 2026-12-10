@@ -109,3 +109,32 @@ One set (project's, else lucide), one size (16 or 18), one stroke (1.5), coloure
 ## 8. Browser surfaces
 
 Theme what nobody draws: `::selection`, `caret-color`, scrollbars, focus ring, `text-underline-offset`, `accent-color` on native checkboxes. The cheapest sign a page was built, not assembled.
+
+## 9. Surface materials: flat, tactile, glass
+
+Choose one material family per page with the energy dial (`direction.md` §8). Vivid consumer pages usually want tactile controls on glass surfaces.
+
+| Material | Looks like | Use |
+|---|---|---|
+| Flat | Fills and hairlines | Calm tools, docs, dense data |
+| Tactile (3D) | Fields are recessed wells; keys, thumbs and toggles are raised and glossy; light comes from above | Forms, sliders, selectors on persuasive and consumer pages |
+| Glass | Frosted, translucent panels with a bright top edge over a meaningful backdrop | Cards and panels floating over a scene, sky, photo, map or pattern |
+
+**Tactile rules:** one light direction (top) for everything; recessed = inner shadow at the top + 1 px light line at the bottom; raised = light top inner edge + soft drop shadow; pressed = flatten (less shadow, scale .97). Never mix raised and recessed for the same kind of control.
+
+```css
+:root{
+ --well:inset 0 2px 5px rgb(40 22 8/.16),inset 0 1px 1px rgb(40 22 8/.14),0 1px 0 rgb(255 255 255/.9);
+ --raised:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -2px 0 rgb(40 22 8/.07),0 2px 3px rgb(40 22 8/.14),0 10px 20px -8px rgb(40 22 8/.32);
+ --glass:rgb(255 255 255/.56);--glass-bd:rgb(255 255 255/.75);
+ --glass-hi:inset 0 1px 0 rgb(255 255 255/.95),inset 0 -1px 0 rgb(255 255 255/.3)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--glass-bd);box-shadow:var(--glass-hi),var(--sh-3)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--panel)}}
+```
+
+**Glass rules:**
+- Glass needs something real behind it: the 3D scene, a sky, a photo, a map, or a pattern from the world (contour lines, fabric weave). Glass over a flat colour is just grey; that is the AI-template version.
+- Text on glass reaches 4.5:1 against the busiest part behind it; raise the glass opacity (to .7-.85) or blur until it does.
+- At most about three blurred layers on screen at once on phones; use 12-14 px blur there. Never animate the blur radius.
+- Always a fallback without `backdrop-filter`.
+- Dark themes: dark glass (`rgb(28 32 36/.55)`) with a faint white top edge.

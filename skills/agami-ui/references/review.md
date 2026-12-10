@@ -85,7 +85,8 @@ Change nothing until the user asks.
 
 - Purple-to-blue or any hue-to-hue gradient on surfaces; gradient text; gradient wordmark or sparkle logo tile
 - Glowing orbs, blobs, nebulas, floating cubes, holographic brains, robots as decoration
-- Coloured glows and shadows, neon borders, glassmorphism or grain as decoration
+- Coloured glows and shadows, neon borders, grain as decoration
+- Glass over a flat colour (nothing behind it to frost), glass that drops text below 4.5:1, or blur layers stacked on phones
 - Emoji as icons or in labels; "New ✨", "Beta 🚀", "PRO" badges
 - Tracked-uppercase eyebrow labels; "01 / 02 / 03" numbering with no real sequence
 - Identical icon + heading + text card grids as the page; cards inside cards

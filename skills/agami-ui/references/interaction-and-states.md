@@ -169,3 +169,25 @@ document.addEventListener('pointerdown', e => {
 });
 ```
 Cards and tiles that can be chosen get the same treatment: press scale .98, lift and `--sh-3` on hover, an accent ring and check when selected.
+
+## 12. Tactile control kit (3D sliders, selectors and fields)
+
+For vivid pages, the form kit (§9) gets physical depth. Same sizes and radius; only the surface changes.
+
+```css
+/* fields: recessed wells */
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select{background-color:rgb(249 247 243/.92);border:1px solid rgb(40 22 8/.12);box-shadow:var(--well)}
+input:focus-visible,select:focus-visible{box-shadow:var(--well),0 0 0 4px color-mix(in srgb,var(--accent) 24%,transparent)}
+/* slider: grooved track, glowing fill, glossy bead with an accent core */
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:10px;background:linear-gradient(180deg,var(--accent-light),var(--accent)) 0/var(--fill,0%) 100% no-repeat,linear-gradient(180deg,rgb(40 22 8/.18),rgb(40 22 8/.06));box-shadow:inset 0 2px 3px rgb(40 22 8/.28),0 1px 0 rgb(255 255 255/.9)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border:0;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 5px,transparent 6px),radial-gradient(circle at 35% 28%,#fff 0 20%,#f1ede6 55%,#cfc6b9 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 4px rgb(40 22 8/.14),0 3px 6px rgb(40 22 8/.3),0 12px 20px -8px rgb(40 22 8/.4);transition:transform .15s}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+/* segmented selector: recessed tray with a raised, glossy key that slides */
+.seg{background:linear-gradient(180deg,rgb(40 22 8/.09),rgb(40 22 8/.03));border:1px solid rgb(40 22 8/.08);box-shadow:var(--well)}
+.seg .thumb{background:linear-gradient(180deg,#fff,#f2eee7);box-shadow:var(--raised);transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.seg label:has(input:checked){color:var(--accent);font-weight:600}
+/* checks, radios and toggles: raised, filled with the accent when on */
+.check{background:linear-gradient(180deg,#fff,#ece7df);box-shadow:var(--raised)}
+.check.on{background:linear-gradient(180deg,var(--accent-light),var(--accent));box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 6px 14px -6px var(--accent)}
+```
+Add matching `-moz-` rules for Firefox (track, progress, thumb). Keep 44 px+ hit areas, visible focus and 4.5:1 text contrast; depth never replaces a clear label or state.

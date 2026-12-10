@@ -58,7 +58,8 @@ Restraint is a setting, not the default. Choose the energy from the audience, th
 |---|---|---|---|
 | Fits | Tools, dashboards, docs, finance, health | Most SaaS and service sites | Consumer launches, cars, fashion, food, travel, events, games, portfolios |
 | Surfaces | Flat neutral, hairlines | Neutral with 2 elevation levels | Colour fields per section, 3 elevation levels, atmosphere (sky, light, texture from the world) |
-| Cards | Border only | Border + small shadow | Layered shadow, lift on hover/press, selected glow in the accent |
+| Cards | Border only | Border + small shadow | Glass or raised cards with layered shadow, lift on hover/press, selected glow in the accent |
+| Controls | Flat | Flat with shadow on raised parts | Tactile: recessed fields, raised glossy thumbs and keys (`interaction-and-states.md` §12) |
 | Buttons | Colour step on hover, small press | Press + hover lift | Press with spring, tap ripple, light sheen, icon nudge, accent shadow |
 | Motion | Feedback only | Feedback + one entrance | Scroll reveals for every section, an authored hero moment, idle life |
 
