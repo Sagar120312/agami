@@ -15,6 +15,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 | Setting a direction before building | `references/direction.md` |
 | Writing Three.js / R3F / Spline / model-viewer code | `references/threejs-core.md` |
 | Models, lighting, materials, building a model in code, the polish pass | `references/models-and-look.md` |
+| Offline path-traced renders with Blender Cycles (headless script) | `references/realism.md` §7 and `scripts/cycles_render.py` |
 | Photoreal results: choosing the route (pre-rendered, real-time PBR, baked, Gaussian splats), real assets, HDRI, physics, path-traced stills | `references/realism.md` |
 | Speed, mobile, fallbacks, WebGPU | `references/performance-and-fallbacks.md` |
 | Phone composition, quality tiers, touch, scroll stories on phones | `references/mobile-3d.md` (every page) |
@@ -56,6 +57,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 10. **No invented facts:** no made-up metrics, testimonials, logos or reviews. Missing material becomes a labelled slot for the user to fill.
 11. **No AI-template tells:** no purple-to-blue gradients, gradient text, glowing blobs or orbs as filler, emoji as icons, tracked-uppercase eyebrow labels, cards inside cards, pulsing dots that are not live. (Full list in `review.md`.)
 12. **Findable:** search engines cannot read a canvas. All text, prices and links are HTML; the page is server-rendered or static; a poster image is the LCP element; the canvas box is reserved (no layout shift); the 3D loads after the page is interactive; Core Web Vitals stay good (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1).
+12b. **Day and night:** the scene has a light-mode and a dark-mode version (sky, environment intensity, key light colour, emissive lights and glow) that follows the page theme and transitions smoothly.
 13. **Phones are designed, not shrunk:** the subject is framed per aspect ratio (top half on portrait), text panels stay readable, vertical scroll works from the canvas, and a quality tier keeps it smooth on mid-range phones.
 14. **Realism is honest:** when the user asks for realistic or photoreal, follow `realism.md`: fix the asset first, use real HDRI light, real shadows, PBR micro detail and physics-driven motion; use pre-rendered frames or path-traced stills where live rendering cannot reach; say plainly which parts are still simplified.
 14b. **Not basic:** procedural models get bevels, three levels of detail and real materials; every scene gets the polish pass.

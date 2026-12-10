@@ -46,6 +46,7 @@ Small UI motion (button press, focus, validation, selection, number tweens, menu
 7. **Honest data:** a chart or counter animates real numbers. If the curve is illustrative, say so on screen.
 8. **Stops when unseen:** loops pause off-screen and in hidden tabs; anything over 5 seconds that loops has a pause control.
 9. **Checked:** stills at each beat were looked at, on a phone-sized screen as well as desktop, before handing over.
+9b. **Both themes:** every beat is checked in light and dark mode; glows, shadows and colour changes are tuned for each.
 10. **Designed for phones:** each beat has a phone composition (subject top, words bottom), shorter travel, fewer movers, and tap replacements for hover.
 11. **Alive, not static:** a 3D or hero scene has an entrance, idle life during holds and a response to input (see `3d-motion.md` §7), all within the performance tier.
 

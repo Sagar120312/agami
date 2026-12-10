@@ -4,6 +4,8 @@
 
 ## 1. Pick the route (often combine two)
 
+What the most realistic-looking sites actually do: AI rendering products (ReRender, mnml, ImagineArt, Luw) and home-render tools (Coohom) run **no live 3D on the page**. Realism comes from photographic images rendered offline (AI image models or a server path tracer), shown as stills, before/after comparisons, galleries and looping video. Live 3D is for interaction; photographs are for realism. Use both.
+
 | Route | Realism | Interactivity | Phones | Use for |
 |---|---|---|---|---|
 | **Pre-rendered sequence** (offline path-traced frames or video, scrubbed by scroll) | Highest, film quality | Low: fixed camera path; colour change = re-render | Cheap to display, heavy to download | Hero reveal, scroll story beats |
@@ -46,3 +48,24 @@ Product photos for cards, posters and share images can come from the same 3D sce
 ## 6. Honesty
 
 Tell the user which route was used and what limits remain (for example "procedural model: lighting is real, the car body is simplified"). Ask for or recommend the real asset when photorealism is the goal.
+
+## 7. Offline path tracing with Blender Cycles (headless)
+
+Works in a plain Linux shell with no GPU (CPU path tracing with denoising; ~15 s for 800x450 at 32 spp, ~2 min for 1600x900 at 64 spp on 2 cores).
+
+1. `pip install bpy` (Blender as a Python module; needs a matching Python version).
+2. Export the model: from three.js with `GLTFExporter` (`binary: true`, `onlyVisible: true`; hide sprites, lights, particles and helpers first), or use the source GLB.
+3. Render with `scripts/cycles_render.py` (JSON shot spec in the `SHOT` env var): imports the GLB, retunes paint (metallic flake + clear coat), glass, rubber and emissive lamps, sets an HDRI world, a camera converted from three.js coordinates (`(x, y, z)` → `(x, -z, y)`, vertical FOV), Cycles + OpenImageDenoise, AgX view transform, exposure.
+4. Rigs that read as real photography:
+   - **Product cut-out:** shadow-catcher floor + transparent film → PNG with real soft shadow, composited on the page background.
+   - **Studio:** glossy near-black floor (roughness .15), dim world, a large top softbox, a side softbox and a cool rim light, shallow depth of field.
+   - **Night:** asphalt floor with noise bump, very dim world, emissive lamps + two spot lights from the headlamps, a soft moonlight area light.
+   - **Daylight:** real HDRI (Poly Haven, CC0) rotated so the sun rakes the body; lower exposure (-0.5) so paint keeps its colour.
+5. Convert to WebP (q 80-86), crop, and set width/height on the `<img>`.
+
+## 8. Presenting renders like the best rendering sites
+
+- **Before/after slider:** "Live 3D" vs "Studio render" (or sketch vs render) at the same camera; a draggable handle with a keyboard-operable range input underneath, labelled sides, starting at 50%.
+- **Gallery:** 3-6 large renders, one idea per frame (studio, night, profile, detail), generous spacing, a lightbox on tap.
+- **Looping video or frame sequence** of a camera move for the hero when budget allows.
+- Label honestly: "Rendered from our 3D model" for renders; never present renders as photographs of a real product.

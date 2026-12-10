@@ -85,7 +85,8 @@ skills/
     references/performance-and-fallbacks.md  budgets, lazy loading, reduced motion, a11y, mobile
     references/page-craft.md      the HTML page around the canvas
     references/mobile-3d.md       phone composition, quality tiers, touch, scroll stories on phones
-    references/realism.md         photoreal routes, real assets, HDRI, physics, path-traced stills, frame sequences
+    references/realism.md         photoreal routes, real assets, HDRI, physics, Cycles renders, before/after
+    scripts/cycles_render.py      headless Blender Cycles renderer for product shots (studio, night, cut-out)
     references/seo.md             SEO for canvas pages: HTML-first, poster as LCP, per-scene URLs
     references/debugging.md       symptom -> fix table
     references/review.md          checks, tells, pre-launch
@@ -107,7 +108,9 @@ Each skill loads only the reference files a task needs, so it stays light on con
 - **Direction before pixels.** Product, character, world, moment and signature are written down before any code.
 - **A floor that is never waived:** accessibility, every state, honest content, no AI-template tells.
 - **Built to be found.** Server-rendered HTML, clean metadata, structured data and good Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1) on every public page, following Google's current Search and AI-features guidance, with no keyword stuffing or tricks.
-- **Phones first.** Every page, form and 3D scene is designed and checked at 360 and 390 px with touch before desktop.
+- **Phones first, both themes.** Every page, form and 3D scene ships light and dark modes and is checked at 360 and 390 px with touch before desktop.
+- **Real light.** Photoreal results come from real HDRI lighting, physics-driven motion and path-traced renders, shown honestly.
+- **Room to breathe.** Vivid, never cluttered: one idea per section and one main action per screen.
 - **Feels responsive.** Every tap, choice and entry gets visible feedback; forms use one matched control kit.
 - **Verify by looking.** Render it on phone and desktop, with reduced motion, and fix in batches.
 

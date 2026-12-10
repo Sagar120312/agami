@@ -100,6 +100,12 @@ Change nothing until the user asks.
 - Copy: "Welcome back! 👋", "Supercharge your workflow", "Seamless", "Unlock", exclamation marks, "Loved by 10,000+ teams" without proof
 - Everything centred and stacked; every section the same composition
 
+## 4b. Theme and clutter checks
+
+- [ ] Light and dark both designed; toggle works, remembers, follows the system; no flash on load; theme-color updates
+- [ ] Every screen passes contrast in both themes (glass, images, gradients included)
+- [ ] Clutter: one idea per section, one primary action per screen, ≤3 cards per row, ≤5 facts per card, a calm area on every screen
+
 ## 5. Dull test (run when the energy is balanced or vivid)
 
 - [ ] At least two elevation levels are visible on the first two screens (cards are not flat on the page)

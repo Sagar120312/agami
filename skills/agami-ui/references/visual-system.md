@@ -138,3 +138,14 @@ Choose one material family per page with the energy dial (`direction.md` §8). V
 - At most about three blurred layers on screen at once on phones; use 12-14 px blur there. Never animate the blur radius.
 - Always a fallback without `backdrop-filter`.
 - Dark themes: dark glass (`rgb(28 32 36/.55)`) with a faint white top edge.
+
+## 10. Light and dark modes (always both)
+
+Every UI ships a light and a dark mode.
+
+- Default to the system setting (`prefers-color-scheme`); add a visible toggle (sun/moon icon button, 44 px, `aria-pressed`, label that says what it switches to) that saves the choice (`localStorage`, wrapped in try/catch) and otherwise follows system changes.
+- Prevent the flash: a tiny inline script in `<head>` sets `data-theme` on `<html>` before first paint.
+- Tokens use `light-dark()` (with `color-scheme`) or `[data-theme=dark]` overrides; anything hard-coded (gradients, glass, shadows, images on coloured backgrounds, SVG icons in data URIs) needs its dark version.
+- Dark is designed, not inverted: lift surfaces in steps, soften pure white text to ~#ecebe6, keep the accent but adjust it for 4.5:1, use dark glass and stronger shadows, and give scenes a night version (sky, lighting, glow).
+- Update `<meta name="theme-color">` when the theme changes.
+- Check every screen in both themes, on phone and desktop.

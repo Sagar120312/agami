@@ -54,3 +54,16 @@ Measure 65-75ch, clear heading hierarchy (h1-h6 in order), `scroll-margin-top` o
 - Sidebars collapse into a drawer; tables become cards or scroll horizontally inside a contained wrapper.
 - Touch targets 44x44 (expand with a pseudo-element without changing the look).
 - Test at 390, 768, 1280, 1440 and 1920, and at 200% zoom.
+
+## 7. Not cluttered
+
+Busy pages feel cheap and hide the action. Rich does not mean crowded.
+
+- One idea per section; one primary action per screen; at most two buttons side by side.
+- Section padding at least 64 px on phones and 96 px on desktop for vivid pages; 24-32 px between a heading group and its content.
+- Cards: at most 3 per row on desktop, 1 on phones; 24 px+ inside padding; no more than 4-5 facts per card.
+- Lists of features: 3-5 items, not 10. Move detail to a second level (accordion, "See all specs").
+- No stacked badges, ribbons, chips, ratings and counters on one card.
+- Text blocks under ~70 characters wide; headings short.
+- Leave at least one calm area on every screen (sky, image, empty space) where the eye can rest.
+- Squint test: if nothing stands out, remove things until one does.
