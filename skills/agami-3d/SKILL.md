@@ -22,6 +22,9 @@ This file is the workflow and the hard floor. Load reference files only when the
 | The HTML/CSS page around the canvas | `references/page-craft.md` (use the `agami-ui` skill too when it is installed) |
 | Search visibility, Core Web Vitals, structured data for 3D pages | `references/seo.md` |
 | Animating the scene: scroll stories, camera moves, reveals | the `agami-motion` skill when installed, else `threejs-core.md` §5 |
+| Realism audit of every layer: sky, terrain, ground, model, light, atmosphere, images, UI (after building) | `references/realism-audit.md` |
+| A real model from an AI image-to-3D tool (Tripo, Meshy, Rodin): reference image, prompt, intake, compression, loading, QA | `references/realism.md` §2b, `scripts/glb_intake.py` |
+| Rendered sky and mountain backdrops (day, golden, dusk, night) | `scripts/terrain_backdrop.py` and `realism-audit.md` §3 |
 | Something looks wrong | `references/debugging.md` |
 | Final review or an audit of existing code | `references/review.md` |
 
@@ -41,6 +44,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 7. **Polish pass** (`models-and-look.md` §8): rim light, contact shadow, one glow, an entrance, idle life, atmosphere, detail at the closest camera.
 7b. **Verify by looking, phone first.** Render at 360 and 390 with touch emulation, then 1440, at every story beat, normal and reduced motion and batch fixes: one look, one fix batch, one confirming look.
 8. **SEO pass** with `seo.md`: poster as LCP, 3D lazy and client-only, distinct scenes on their own URLs, structured data, OG still.
+8b. **Realism audit** with `realism-audit.md` after everything is built: every story beat, phone and desktop, light and dark; every layer back to front (sky, stars, terrain, ground, model, materials, light, shadows, atmosphere, glow, motion, images, UI over the scene) graded real, styled on purpose or fake-real; every fake-real layer fixed, then re-shot.
 9. **Review** with `review.md` and report: direction, what was built, any waived rule with its reason, and the material the user should supply to make it better (real model, photos, numbers).
 
 ## The Floor (never waived)
@@ -61,6 +65,7 @@ This file is the workflow and the hard floor. Load reference files only when the
 13. **Phones are designed, not shrunk:** the subject is framed per aspect ratio (top half on portrait), text panels stay readable, vertical scroll works from the canvas, and a quality tier keeps it smooth on mid-range phones.
 14. **Realism is honest:** when the user asks for realistic or photoreal, follow `realism.md`: fix the asset first, use real HDRI light, real shadows, PBR micro detail and physics-driven motion; use pre-rendered frames or path-traced stills where live rendering cannot reach; say plainly which parts are still simplified.
 14b. **Not basic:** procedural models get bevels, three levels of detail and real materials; every scene gets the polish pass.
+14c. **Realism audit done:** after implementing everything, every visible layer has passed `realism-audit.md`, not just the hero. No CSS-gradient skies, drawn zigzag mountains, uniform dot stars or sprite smudges behind a realistic subject: render them (`scripts/terrain_backdrop.py`), use licensed photos, or restyle them as honest graphics. The audit table is reported.
 15. **Licences checked** for every downloaded model, HDRI and font.
 
 ## Defaults when nothing else decides

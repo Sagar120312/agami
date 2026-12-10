@@ -20,6 +20,7 @@ This file is the workflow and the hard floor. Load references only when the task
 | Flows, onboarding, cognitive load, UX copy, edge cases, i18n | `references/ux-flows.md` |
 | Animation and transitions | `references/motion.md` |
 | Search and AI-search visibility, metadata, structured data, Core Web Vitals | `references/seo.md` (every public page) |
+| Realism audit of every visible layer (after building) | `references/realism-audit.md` |
 | Final check, critique, or audit of existing code | `references/review.md` |
 
 ## Workflow
@@ -32,7 +33,8 @@ This file is the workflow and the hard floor. Load references only when the task
 6. **Build in order:** structure and real copy, then spacing, colour, icons, type, layout, details, states, motion. Finish one layer across the whole screen before the next.
 7. **Verify by looking, phone first, in both themes.** Render at 360 and 390 wide with touch emulation (`is_mobile`, `has_touch`, DPR 2-3), then 1440, each in light and dark (`color_scheme`). Scroll the whole page on the phone and screenshot every section, the form with the keyboard open, and the footer. Also keyboard-only, reduced motion, and Lighthouse on mobile. One look, one batch of fixes, one confirming look.
 8. **SEO pass** for every public page with `seo.md`: server-rendered HTML, head tags, one h1, structured data, sitemap, Core Web Vitals. Pages behind a login get `noindex` instead.
-9. **Review and report** with `review.md`: direction, what changed, waived rules with reasons, checks that could not run, and the one piece of real material that would most improve it.
+9. **Realism audit** with `realism-audit.md` after everything is built: screenshot every section (phone and desktop, light and dark), list every visible layer back to front, grade each real, styled on purpose or fake-real, and fix every fake-real layer before handing over.
+10. **Review and report** with `review.md`: direction, what changed, waived rules with reasons, checks that could not run, and the one piece of real material that would most improve it.
 
 ## The Floor (never waived)
 
@@ -49,6 +51,7 @@ This file is the workflow and the hard floor. Load references only when the task
 8. **Hero discipline (Persuade pages):** headline, one supporting sentence and the primary action visible at 1280x800 without scrolling; one primary action, at most one secondary.
 9. **Findable:** public pages ship server-rendered or static HTML with the main content, a unique title and meta description, a canonical URL, one `<h1>` and ordered headings, real `<a href>` links, alt text, and Core Web Vitals in the good range (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1). No keyword stuffing, hidden text or near-duplicate pages.
 10. **Refinement preserves:** when refining, keep features, content, section order and brand; change only what was asked. Ask before replacing factual copy.
+11. **Realism audit done:** after implementing everything, every visible layer (backgrounds, scenery, imagery, shadows, glass, controls, icons, both themes) has been checked with `realism-audit.md`. Nothing ships that pretends to be real and fails; it is replaced, restyled as an honest graphic, or removed, and the table is reported.
 
 ## Defaults when nothing else decides
 

@@ -18,6 +18,7 @@ Small UI motion (button press, focus, validation, selection, number tweens, menu
 | Camera moves, scroll stories and part animation in 3D | `references/3d-motion.md` |
 | Visual styles for animated graphics | `references/styles.md` |
 | Checking frames, safe areas, exporting video for reels | `references/export-and-check.md` |
+| Realism audit of everything that moves (after building) | `references/realism-audit.md` |
 
 ## Workflow
 
@@ -33,6 +34,7 @@ Small UI motion (button press, focus, validation, selection, number tweens, menu
 4. **Choreograph** (`choreography.md`): stage one thing at a time, ease everything, small overshoot only on arrivals that deserve it, the payoff gets a pause and a small pulse.
 5. **Check stills, phone first:** every beat and the payoff at 360 and 390 wide with touch emulation, then desktop, then watch it in motion once (`export-and-check.md`). Fix in one batch.
 6. **Reduced motion and fallbacks:** the end state must make sense without the animation.
+6b. **Realism audit** with `realism-audit.md` after everything is built: camera, subject, parts, wheels, suspension, light and time of day, atmosphere, contact and UI each graded real, styled on purpose or fake-real; fix every fake-real mover.
 7. **Report** the spec, what moves when, and any trade-off made for performance.
 
 ## The Floor (never waived)
@@ -49,6 +51,8 @@ Small UI motion (button press, focus, validation, selection, number tweens, menu
 9b. **Both themes:** every beat is checked in light and dark mode; glows, shadows and colour changes are tuned for each.
 10. **Designed for phones:** each beat has a phone composition (subject top, words bottom), shorter travel, fewer movers, and tap replacements for hover.
 11. **Alive, not static:** a 3D or hero scene has an entrance, idle life during holds and a response to input (see `3d-motion.md` §7), all within the performance tier.
+
+12. **Realism audit done:** after implementing everything, every mover has passed `realism-audit.md`: mass and inertia on heavy things, wheels matched to speed, sky, light and shadows changing together, atmosphere that drifts rather than pops. The table is reported.
 
 ## Defaults
 

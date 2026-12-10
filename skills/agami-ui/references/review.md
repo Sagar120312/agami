@@ -125,3 +125,7 @@ Change nothing until the user asks.
 ## 7. Report
 
 Direction; a few lines per layer on what changed; rules waived and why; checks not run in this environment; claims needing confirmation; the one piece of real material that would most improve it.
+
+## Realism audit
+
+Before this review, run `realism-audit.md` on the finished build and include its table in the report: every visible layer, its grade (real, styled on purpose, fake-real), what changed, and what is still simplified. A review that only looked at the hero is not done.

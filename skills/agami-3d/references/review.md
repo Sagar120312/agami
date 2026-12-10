@@ -81,3 +81,7 @@ Direction (five lines), what was built, rules waived and why, checks that could 
 ## 8. Pre-launch
 
 `npm run build` then `npm run preview`. Test iPhone Safari, Android Chrome and an older phone; throttle to Fast 4G; Lighthouse with the poster as the Largest Contentful Paint. Deploy to Vercel, Netlify (drop `dist`) or Cloudflare Pages (build `npm run build`, output `dist`). Screen-record 15 seconds for socials.
+
+## Realism audit
+
+Before this review, run `realism-audit.md` on the finished build and include its table in the report: every visible layer, its grade (real, styled on purpose, fake-real), what changed, and what is still simplified. A review that only looked at the hero is not done.

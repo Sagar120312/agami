@@ -20,9 +20,32 @@ Default plan for a premium product page: pre-rendered frames for the hero and st
 
 1. Client CAD or a modelled GLB (best). Decimate and bake (see `models-and-look.md`).
 2. Licensed models (Sketchfab, Fab, CGTrader): check commercial licence; never a real brand's product on another brand's page.
-3. AI image-to-3D (Rodin/Hyper3D, Tripo, Meshy, Hunyuan3D, TRELLIS) from a concept image: good for props and concepts; hard surfaces like cars still need cleanup (topology, panel gaps, glass as separate mesh, PBR maps checked).
+3. AI image-to-3D (Rodin/Hyper3D, Tripo, Meshy, Hunyuan3D, TRELLIS) from a concept image: good for props and concepts; hard surfaces like cars still need cleanup (topology, panel gaps, glass as separate mesh, PBR maps checked). Full workflow in §2b.
 4. Photogrammetry or splats of real objects and places.
 5. Procedural models in code: fine for stylised or demo work; say so honestly, never call it photoreal.
+
+## 2b. AI image-to-3D workflow, step by step
+
+When there is no CAD or licensed model, an AI generator gives a real mesh in minutes. The agent usually can't run these services (account, servers, GPU), so split the work: the user generates, the agent prepares everything around it.
+
+1. **Reference image** (agent): one clean three-quarter front view of the subject on plain white, 1024-1400 px square, whole object in frame with a margin, soft even light, no text, no reflections of the room. A side view helps tools that take several views. A path-traced render of the procedural model is a good source (`scripts/cycles_render.py`), cropped and pasted on white.
+2. **Prompt** (agent writes, user pastes): the object, its colour and finish, the key features (lights, wheels, roof), "realistic", "clean topology", "separate glass". No brand names of real products.
+3. **Generate** (user): Tripo, Meshy or Rodin (Hyper3D); Image to 3D, PBR textures on, high quality, about 50k-150k faces, symmetry on. Export **GLB**. Check the plan allows commercial use if the page goes live, and record it in the credits.
+4. **Intake** (agent): `IN=model.glb OUT=clean.glb python3 scripts/glb_intake.py`. It removes generator ground planes, puts the long side on +X (front +X in three.js, `FORWARD` flips it), scales to real length (`LENGTH`), puts it on the ground, decimates to `TRIS`, names the paint material `Paint` and glass `Glass`, names split wheels `wheel_fl/fr/rl/rr` with origins at the hubs, and prints a report. Read the report: wrong width or height means the orientation guess failed.
+5. **Compress**, keeping names and materials (the default `optimize` merges materials into a palette and flattens nodes, which loses `Paint` and the wheels):
+   `npx @gltf-transform/cli optimize clean.glb web.glb --compress draco --texture-compress webp --texture-size 2048 --flatten false --join-named false --palette false --instance false`
+6. **Load with a fallback**: GLTFLoader + DRACOLoader (decoder from the same three.js version's `examples/jsm/libs/draco/gltf/`). Hide the procedural exterior, add the model, map `Paint` to the shared paint material so swatches still work (a baked single-texture model is tinted through its luminance instead), map `Glass` to the glass material, move the wheel pivots to the model's hubs and reparent its wheels so spin and steering keep working. Any error keeps the procedural model.
+7. **Host can't serve .glb** (some artifact hosts and CMSs): embed it as base64 in a module, `export default "..."`, import it and `parseAsync` the bytes. Base64 adds about a third, so keep the GLB under about 3 MB first.
+8. **QA before calling it done** (then run `realism-audit.md`):
+   - proportions and scale match the real object; it sits on the ground, nothing floats
+   - glass is a separate, transparent material; lights are separate so they can glow
+   - wheels are separate if the scene drives (generators often return one fused mesh: then keep the wheels still and say so, or split them in Blender)
+   - no melted details on close camera stops: logos, grilles, mirrors, panel gaps; move the camera stop or fix in Blender if they show
+   - textures: no baked room lighting or harsh highlights painted into the albedo; if baked in, lower the scene's light on that part
+   - triangles, draw calls and file size inside the budgets in the Floor
+   - licence and generator terms written in the credits
+
+**Naming convention for animatable parts** (ask for it when commissioning models, set it in Blender otherwise): `Paint`, `Glass`, `Lights_front`, `Lights_rear`, `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` (origin at the hub, +X forward, Y up), `door_fl`..., `boot`, `bonnet` (origins at the hinges), `interior`.
 
 ## 3. Real-time realism ladder (do in order)
 

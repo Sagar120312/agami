@@ -76,6 +76,7 @@ skills/
     references/mobile.md          phone layout, sticky bars, touch, keyboards, mobile forms
     references/motion.md          motion thesis, timing, properties, reduced motion
     references/seo.md             rendering, head tags, structured data, Core Web Vitals, AI search
+    references/realism-audit.md   every visible layer graded real, styled or fake-real, after building
     references/review.md          audit format, checklist, AI-template tells
   agami-3d/
     SKILL.md                      workflow + the hard floor for 3D
@@ -86,7 +87,10 @@ skills/
     references/page-craft.md      the HTML page around the canvas
     references/mobile-3d.md       phone composition, quality tiers, touch, scroll stories on phones
     references/realism.md         photoreal routes, real assets, HDRI, physics, Cycles renders, before/after
+    references/realism-audit.md   layer-by-layer realism audit: sky, terrain, ground, model, light, motion, UI
     scripts/cycles_render.py      headless Blender Cycles renderer for product shots (studio, night, cut-out)
+    scripts/terrain_backdrop.py   path-traced sky + mountain backdrops at day, golden hour, dusk and night
+    scripts/glb_intake.py         cleans an AI-generated or downloaded GLB: orient, scale, name parts, decimate
     references/seo.md             SEO for canvas pages: HTML-first, poster as LCP, per-scene URLs
     references/debugging.md       symptom -> fix table
     references/review.md          checks, tells, pre-launch
@@ -98,6 +102,7 @@ skills/
     references/3d-motion.md       camera moves, part animation, scroll story pattern
     references/styles.md          animation styles and their rules
     references/export-and-check.md stills, contact sheets, safe areas, video export
+    references/realism-audit.md   mass, inertia, wheels, light and atmosphere checked after building
 ```
 
 Each skill loads only the reference files a task needs, so it stays light on context.
@@ -110,6 +115,8 @@ Each skill loads only the reference files a task needs, so it stays light on con
 - **Built to be found.** Server-rendered HTML, clean metadata, structured data and good Core Web Vitals (LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1) on every public page, following Google's current Search and AI-features guidance, with no keyword stuffing or tricks.
 - **Phones first, both themes.** Every page, form and 3D scene ships light and dark modes and is checked at 360 and 390 px with touch before desktop.
 - **Real light.** Photoreal results come from real HDRI lighting, physics-driven motion and path-traced renders, shown honestly.
+- **Realism audit, every layer.** After building, every visible layer (sky, terrain, ground, model, materials, light, shadows, atmosphere, images, UI, motion) is graded real, styled on purpose or fake-real, on phone and desktop in both themes. Nothing ships that pretends to be real and fails.
+- **Real models in minutes.** A reference image and prompt for AI image-to-3D tools (Tripo, Meshy, Rodin), then an intake script that orients, scales, names and compresses the model for the web.
 - **Room to breathe.** Vivid, never cluttered: one idea per section and one main action per screen.
 - **Feels responsive.** Every tap, choice and entry gets visible feedback; forms use one matched control kit.
 - **Verify by looking.** Render it on phone and desktop, with reduced motion, and fix in batches.

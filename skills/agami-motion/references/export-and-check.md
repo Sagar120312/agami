@@ -50,3 +50,7 @@ Get word timings (a speech-to-text aligner), group into 1-3 word captions, start
 ## 6. Report
 
 Spec, beats with times, stills checked (which sizes), reduced-motion behaviour, performance notes, and the file or URL.
+
+## Realism audit
+
+After the export checks, run `realism-audit.md` on everything that moves and include its table in the report.
