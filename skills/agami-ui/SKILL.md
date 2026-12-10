@@ -12,7 +12,7 @@ This file is the workflow and the hard floor. Load references only when the task
 
 | Need | Read |
 |---|---|
-| Setting a direction for new work or a redesign | `references/direction.md` |
+| Setting a direction for new work or a redesign; studio restraint (§9) | `references/direction.md` |
 | Colour, type, spacing, radius, icons, tokens | `references/visual-system.md` |
 | Page structure, landing pages, app shells, dashboards, responsive | `references/layout.md` |
 | Phone layout, sticky bars, touch, keyboards, mobile forms | `references/mobile.md` (every page) |

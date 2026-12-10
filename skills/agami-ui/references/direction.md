@@ -66,3 +66,12 @@ Restraint is a setting, not the default. Choose the energy from the audience, th
 - **Default for Persuade pages selling to consumers: vivid.** Default for Operate and Read: calm or balanced.
 - If the user says the page is dull, flat or boring, move one step up the dial on every layer, not just one element.
 - Vivid is never slop: colour and light come from the product's world (a sky, a material, a place), shadows are neutral or tinted toward the brand, and the AI-template tells in `review.md` stay banned.
+
+## 9. Studio restraint (after Lusion)
+
+When a page carries strong imagery or 3D, the interface steps back so the content does the talking.
+- About one type family for almost everything; cut the type styles you can live without.
+- A palette of about four colours.
+- Typography holds the layout together, then gets out of the way. Allow one expressive exception on the page (a section transition, a pull quote), not several.
+- A believable setting beats an isolated product: show it where it lives.
+- Use AI images only to test a composition quickly, never as the finished asset.

@@ -8,3 +8,5 @@ This skill combines original writing with ideas and values adapted from these so
 - **Vercel agent-skills** (web-design-guidelines, react-best-practices), https://github.com/vercel-labs/agent-skills, MIT. The file:line audit format and the accessibility, forms, images and touch checks are adapted from it, plus dynamic-import loading for heavy components.
 
 MIT notice for adapted Hallmark and Vercel material: Copyright (c) 2026 Hallmark contributors; Copyright (c) Vercel, Inc. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, subject to including this notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+- **Lusion**, https://lusion.co, published Oryzo behind-the-scenes posts (blog.lusion.co): the studio-restraint rules in `references/direction.md` §9. Rewritten; nothing copied.

@@ -25,6 +25,8 @@ This file is the workflow and the hard floor. Load reference files only when the
 | Realism audit of every layer: sky, terrain, ground, model, light, atmosphere, images, UI (after building) | `references/realism-audit.md` |
 | A real model from an AI image-to-3D tool (Tripo, Meshy, Rodin): reference image, prompt, intake, compression, loading, QA | `references/realism.md` §2b, `scripts/glb_intake.py` |
 | Rendered sky and mountain backdrops (day, golden, dusk, night) | `scripts/terrain_backdrop.py` and `realism-audit.md` §3 |
+| Studio craft from Lusion and the three.js examples: bake vs live, backdrop and object agreeing, scroll sync, restraint, which example to reach for | `references/studio-craft.md` |
+| Baked contact shadow under a product | `scripts/bake_contact_shadow.py` |
 | Something looks wrong | `references/debugging.md` |
 | Final review or an audit of existing code | `references/review.md` |
 

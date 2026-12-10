@@ -15,6 +15,9 @@ Env vars:
     SEED      terrain seed: keep it fixed so every TIME shows the same range
     HORIZON   0..1, where the horizon sits from the top     (default 0.62)
     SUN_AZ    sun direction in degrees, 0 = straight ahead  (default per TIME)
+    PANO      1 = also write OUT.hdr, a linear equirectangular panorama (W = 2×H)
+              from the same viewpoint, to use as the 3D scene's environment
+              so reflections and ambient light match the backdrop
 
 Same SEED, FOCAL and HORIZON across TIMEs gives frames that line up exactly, so
 a page can crossfade between them as the story moves through the day.
@@ -37,7 +40,8 @@ TIME = os.environ.get("TIME", "day")
 FOCAL = float(os.environ.get("FOCAL", "45"))
 SAMPLES = int(os.environ.get("SAMPLES", "24"))
 SEED = int(os.environ.get("SEED", "7"))
-HORIZON = float(os.environ.get("HORIZON", "0.62"))
+PANO = os.environ.get("PANO") == "1"
+HORIZON = 0.5 if PANO else float(os.environ.get("HORIZON", "0.62"))
 
 # sun elevation (deg), azimuth (deg from view axis, + = right), exposure, haze scale (km)
 PRESETS = {
@@ -77,18 +81,27 @@ def ridged(x, y, oct=9):
     return total / norm
 
 # grid: x across (km), y depth (km) spaced so screen rows get even detail
-NX, NY = 900, 340
-d = np.geomspace(5.0, 90.0, NY)                   # distance from camera, km
-x = np.linspace(-1, 1, NX)
-X = x[None, :] * (d[:, None] * 0.55 + 6)          # widen with depth (view frustum)
-Y = np.repeat(d[:, None], NX, 1)
+if PANO:
+    # a full ring of terrain around the viewpoint, in the same world coordinates,
+    # so the forward view of the panorama matches the backdrop frames
+    NX, NY = 1400, 300
+    d = np.geomspace(3.0, 90.0, NY)
+    th = np.linspace(0, 2 * np.pi, NX)
+    X = d[:, None] * np.sin(th)[None, :]; Y = d[:, None] * np.cos(th)[None, :]
+else:
+    NX, NY = 900, 340
+    d = np.geomspace(5.0, 90.0, NY)               # distance from camera, km
+    x = np.linspace(-1, 1, NX)
+    X = x[None, :] * (d[:, None] * 0.55 + 6)      # widen with depth (view frustum)
+    Y = np.repeat(d[:, None], NX, 1)
+R = np.hypot(X, Y) if PANO else Y                 # distance used by the range masks
 # domain warp so ridges wander
 wx = perlin(X / 23 + 3.1, Y / 23) * 6; wy = perlin(X / 23 - 4.7, Y / 23 + 2) * 6
 r = ridged((X + wx) / 11.0, (Y + wy) / 11.0)
 r2 = ridged((X - wy) / 3.2 + 40, (Y + wx) / 3.2)
 s = lambda a, b, t: np.clip((t - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((t - a) / (b - a), 0, 1))
-main = s(14, 32, Y) * (1 - 0.35 * s(60, 90, Y))      # the big range, 25–60 km away
-foot = 1 - s(10, 22, Y)                              # foothills nearby
+main = s(14, 32, R) * (1 - 0.35 * s(60, 90, R))      # the big range, 25–60 km away
+foot = 1 - s(10, 22, R)                              # foothills nearby
 Hm = (main * (r ** 1.6) * 6.4 + foot * r2 * 1.1 + 0.15 * r2) * 1000.0   # metres
 Hm += 300
 CAM_Z = 2200.0
@@ -200,7 +213,9 @@ cam = bpy.data.cameras.new("cam"); cam.lens = FOCAL; cam.sensor_fit = "AUTO"; ca
 cam.clip_start = 50; cam.clip_end = 200000
 co = bpy.data.objects.new("cam", cam); sc.collection.objects.link(co); sc.camera = co
 co.location = (0, 0, CAM_Z); co.rotation_euler = (math.radians(90), 0, 0)
-cam.shift_y = (HORIZON - 0.5) * (H / max(W, H))
+cam.shift_y = 0 if PANO else (HORIZON - 0.5) * (H / max(W, H))
+if PANO:
+    cam.type = "PANO"; cam.panorama_type = "EQUIRECTANGULAR"
 
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = SAMPLES
 sc.cycles.use_denoising = True; sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 2
@@ -291,4 +306,11 @@ sc.view_settings.exposure = P["exp"]
 sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_depth = "8"
 sc.render.image_settings.color_management = "FOLLOW_SCENE"
 out.save_render(OUT + ".png", scene=sc)
+if PANO:
+    # linear radiance for image-based lighting; exposure applied so it matches the PNG
+    k = 2.0 ** P["exp"]
+    hdr = bpy.data.images.new("hdr", W, H, float_buffer=True)
+    hdr.pixels.foreach_set((np.concatenate([lin * k, np.ones((H, W, 1), np.float32)], -1)[::-1]).astype(np.float32).ravel())
+    hdr.filepath_raw = os.path.abspath(OUT + ".hdr"); hdr.file_format = "HDR"; hdr.save()
+    print("wrote", OUT + ".hdr")
 print("wrote", OUT + ".png")

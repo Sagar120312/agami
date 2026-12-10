@@ -90,3 +90,13 @@ Clamp `dt` (≤ 0.05 s) for stability. Off under reduced motion.
 ## 9. Pre-rendered frame sequences
 
 For film-quality motion (path-traced light, real reflections), render frames offline and scrub them with scroll; see `agami-3d` `references/realism.md` §4. Combine with live accents (labels, glows) drawn on top.
+
+## 10. Studio motion craft (after Lusion)
+
+- **Keep WebGL attached to the page without scroll-jacking.** A fixed canvas lags DOM elements during fast native scrolls because scroll runs off the rAF thread. Make the canvas `position: absolute`, render 25% extra above and below, and translate it to `scrollY` every frame; between frames it travels with the page. Hide objects outside the rendered band.
+- **Scroll speed as a physical input.** `strength = strength*Math.exp(-10*dt) + Math.min(Math.abs(dScroll)*10/innerHeight, 5)`, clamped to 1. Drive things that would really react to speed with it: dust, wind on fabric, a touch of motion blur. Not glitches for their own sake.
+- **Play simulations, don't run them.** Cloth, tearing, settling and crumpling are simulated offline (Blender, Houdini) and played back from vertex animation textures, a few keyframes interpolated. The motion is richer than anything a phone can solve live, and it is deterministic.
+- **Seamless sections.** Each chapter hands its subject to the next (the camera keeps moving through the cut, the object carries over), rather than fading out and starting again. Allow one expressive transition on a page; keep the others quiet.
+- **Reward dwelling.** A small reveal for someone who stays (a detail that appears after a few seconds on an extreme close-up) makes a scene feel inhabited. It must never hide information.
+- **Loops without seams.** Anything that repeats (a texture scrolling past, an idle sway) uses periodic noise so the end matches the start in position and in normals.
+- **Hold effects back.** Pace with timing, composition and camera, not added effects.

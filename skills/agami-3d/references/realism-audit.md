@@ -33,9 +33,12 @@ Run this after everything is built, before handing over. Every visible layer is 
 
 - **Sky and mountains:** render the backdrop instead of drawing it. `scripts/terrain_backdrop.py` path-traces a fractal mountain range under a physical sky with aerial perspective, at day, golden hour, dusk and night, from the same camera so the frames line up. Crossfade the frames by scroll or time; keep the subject's light (HDRI, key colour) in step with the frame showing. Ship a portrait render for phones (`FOCAL=70`, 1080×1920) as a `<picture>` source, not a crop of the wide one. Real photographs (licensed) are the other good route.
 - **Stars:** baked into the night frame by the same script, or drawn with varied size and alpha and masked by the ridgeline.
-- **Ground:** give the subject a textured plateau that fades into the backdrop's foreground haze, with the same colour as the backdrop's near ground at that time of day.
+- **Ground:** give the subject a textured plateau that fades into the backdrop's foreground haze, with the same colour as the backdrop's near ground at that time of day. Keep the camera at least about 10° above the ground plane (measured against the ground's own slope); seen edge-on, a ground disc collapses into a line across the frame and the subject floats. Phones need this most because their stops are pulled back and down. Fade the ground only below that angle.
 - **Subject:** a real or AI-generated model (`realism.md` §2), cleaned with `scripts/glb_intake.py`; else the procedural polish pass (`models-and-look.md` §7-8).
 - **Atmosphere:** remove sprite smudges. Use a height fog uniform or a soft noise-textured plane that moves slowly, at low opacity, behind the subject.
+- **Contact:** bake a soft occlusion texture under the object with `scripts/bake_contact_shadow.py` and multiply-blend it on a plane; a single shadow map leaves objects floating. Replace any radial-gradient "shadow" blob.
+- **Reflections of the wrong world:** light the object with a panorama of the backdrop's own world (`terrain_backdrop.py PANO=1`), not a studio or field HDRI.
+- **Backdrop seen from the wrong angle:** a flat backdrop is right from one direction only; keep camera yaw over it small or pan a panoramic strip with the yaw (`studio-craft.md` §2).
 - **Light mismatch:** pick the sun direction once and use it for the HDRI rotation, the key light, the backdrop render (`SUN_AZ`) and the CSS shadow offsets of UI panels.
 
 ## 4. Honest report

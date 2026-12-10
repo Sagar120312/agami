@@ -8,3 +8,5 @@ This skill combines original writing with ideas adapted from these sources. Each
 - **Build 3D Websites That Actually Feel Alive** by Designed by Russ: GSAP ScrollTrigger scroll story, damp-based easing and delta time.
 
 MIT notice for adapted material: Copyright (c) 2026 Artem Novitckii; Copyright (c) 2026 Hallmark contributors. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, subject to including this notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+- **Lusion** WebGL-Scroll-Sync, https://github.com/lusionltd/WebGL-Scroll-Sync, MIT, Copyright (c) 2025 Lusion Ltd, and Lusion's published case studies: scroll sync without scroll-jacking, the scroll-velocity strength value, precomputed simulation playback, dwell reveals and restrained, seamless section transitions (`references/3d-motion.md` §10). Rewritten; no code copied.

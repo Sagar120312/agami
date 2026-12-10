@@ -19,6 +19,7 @@ Small UI motion (button press, focus, validation, selection, number tweens, menu
 | Visual styles for animated graphics | `references/styles.md` |
 | Checking frames, safe areas, exporting video for reels | `references/export-and-check.md` |
 | Realism audit of everything that moves (after building) | `references/realism-audit.md` |
+| Studio craft: scroll sync without scroll-jacking, scroll-speed input, baked simulations, seamless sections | `references/3d-motion.md` §10 |
 
 ## Workflow
 

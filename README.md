@@ -91,6 +91,8 @@ skills/
     scripts/cycles_render.py      headless Blender Cycles renderer for product shots (studio, night, cut-out)
     scripts/terrain_backdrop.py   path-traced sky + mountain backdrops at day, golden hour, dusk and night
     scripts/glb_intake.py         cleans an AI-generated or downloaded GLB: orient, scale, name parts, decimate
+    scripts/bake_contact_shadow.py bakes the soft ground occlusion under a model (as in three.js's car example)
+    references/studio-craft.md    lessons from Lusion and the three.js examples: bake vs live, scroll sync, restraint
     references/seo.md             SEO for canvas pages: HTML-first, poster as LCP, per-scene URLs
     references/debugging.md       symptom -> fix table
     references/review.md          checks, tells, pre-launch
@@ -116,6 +118,7 @@ Each skill loads only the reference files a task needs, so it stays light on con
 - **Phones first, both themes.** Every page, form and 3D scene ships light and dark modes and is checked at 360 and 390 px with touch before desktop.
 - **Real light.** Photoreal results come from real HDRI lighting, physics-driven motion and path-traced renders, shown honestly.
 - **Realism audit, every layer.** After building, every visible layer (sky, terrain, ground, model, materials, light, shadows, atmosphere, images, UI, motion) is graded real, styled on purpose or fake-real, on phone and desktop in both themes. Nothing ships that pretends to be real and fails.
+- **Studio craft.** Lessons from Lusion (award-winning WebGL studio) and the official three.js examples: bake what doesn't need to be live, make a pre-rendered world and a live object agree, keep WebGL in sync with native scroll, and hold effects back.
 - **Real models in minutes.** A reference image and prompt for AI image-to-3D tools (Tripo, Meshy, Rodin), then an intake script that orients, scales, names and compresses the model for the web.
 - **Room to breathe.** Vivid, never cluttered: one idea per section and one main action per screen.
 - **Feels responsive.** Every tap, choice and entry gets visible feedback; forms use one matched control kit.
