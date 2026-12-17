@@ -126,6 +126,10 @@ Each skill loads only the reference files a task needs, so it stays light on con
 - **Feels responsive.** Every tap, choice and entry gets visible feedback; forms use one matched control kit.
 - **Verify by looking.** Render it on phone and desktop, with reduced motion, and fix in batches.
 
+## Built with Agami
+
+- [Sopiora](https://sopiora.com): school and college management software (ERP). Its website and web app are designed with these skills.
+
 ## Credits
 
 Agami builds on ideas from [claude-animation-skills](https://github.com/artemnovitckii/claude-animation-skills) by Artem Novitckii (MIT), [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0), [hallmark](https://github.com/Nutlope/hallmark) (MIT), [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0), [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) (MIT) and the free guide *Build 3D Websites That Actually Feel Alive* by Designed by Russ. All text is rewritten; see each skill's `CREDITS.md` for exactly what came from where.
